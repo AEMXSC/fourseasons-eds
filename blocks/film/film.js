@@ -3,14 +3,20 @@
  * one action. Authored content: a picture, an h1 and optionally a lede paragraph; the importer
  * writes them from the record so the LCP image and title are in the served HTML. The block then
  * reads the page record for the label, lede and action, and re-renders on an editor's draft.
+ * A property with a hero film plays it over the photograph on wide screens, after the page has
+ * loaded (the photograph stays the LCP), never with reduced motion or Save-Data. The home film
+ * carries a Check rates bar: choose a hotel, open its reservations page.
  */
 import { getMetadata } from '../../scripts/aem.js';
 import {
-  pageRecordPath, getRecord, watch, markRecord, markField, labels, imageUrl,
+  pageRecordPath, getRecord, getRecords, watch, markRecord, markField, labels, imageUrl, ratesUrl,
+  recordIndex, RESERVATIONS,
 } from '../../scripts/records.js';
 import { h, recordPicture, safeHref } from '../../scripts/ui.js';
 
-const TITLE = { property: 'name', restaurant: 'name', offer: 'headline', campaign: 'name' };
+const TITLE = {
+  property: 'name', restaurant: 'name', offer: 'headline', campaign: 'name', room: 'name',
+};
 const LEDE = { property: 'summary', campaign: 'messaging' };
 
 function crumbs(items) {
@@ -37,6 +43,51 @@ function showImage(media, image, firstSrc, l) {
   } else if (img && image?.alt) img.alt = image.alt;
   const shown = media.querySelector('img');
   if (shown) markField(shown, 'image', { type: 'media', label: l.image });
+}
+
+const afterLoad = (fn) => {
+  const later = () => setTimeout(fn, 1000);
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later, { once: true });
+};
+
+// The ambient film over the photograph, with the pause control motion longer than 5 s needs.
+function ambient(block, media, src, l) {
+  if (media.dataset.film === (src || '')) return;
+  media.dataset.film = src || '';
+  media.querySelector('video')?.remove();
+  block.querySelector('.film-toggle')?.remove();
+  const quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  if (!safeHref(src) || quiet || !window.matchMedia('(min-width: 900px)').matches) return;
+  afterLoad(() => {
+    if (media.dataset.film !== src) return;
+    const video = h('video', {
+      class: 'film-video', muted: true, loop: true, playsinline: true, autoplay: true, 'aria-hidden': 'true',
+    });
+    video.muted = true;
+    video.addEventListener('playing', () => video.classList.add('on'), { once: true });
+    video.src = src;
+    const toggle = h('button', { type: 'button', class: 'film-toggle', 'aria-label': l.filmToggle });
+    toggle.addEventListener('click', () => {
+      if (video.paused) video.play(); else video.pause();
+      toggle.classList.toggle('paused', video.paused);
+    });
+    media.append(video);
+    block.append(toggle);
+  });
+}
+
+// Check rates for any hotel: a GET form, so the reservations URL is built without script.
+async function ratesBar(l) {
+  const rows = (await recordIndex()).filter((r) => r.schema === 'property');
+  const recs = await getRecords(rows.map((r) => r.path));
+  const hotels = recs.map((r) => r?.data).filter((d) => /^[A-Z0-9]{3,10}$/.test(d?.hotelCode || ''));
+  if (!hotels.length) return '';
+  const id = 'rates-hotel';
+  return h('form', { class: 'rates-bar', method: 'get', action: RESERVATIONS },
+    h('label', { class: 'label', for: id }, l.where),
+    h('select', { id, name: 'hotelCode' }, hotels.map((d) => h('option', { value: d.hotelCode }, d.name))),
+    h('button', { type: 'submit', class: 'btn btn-primary' }, l.checkRates));
 }
 
 export default async function decorate(block) {
@@ -83,8 +134,10 @@ export default async function decorate(block) {
 
     top.replaceChildren(editorial ? '' : trail(l, d, tf, schema, property));
 
-    const book = safeHref(schema === 'property' ? d.bookingUrl : null);
-    actions.replaceChildren(book ? h('a', { class: 'btn btn-primary', href: book }, l.checkRates) : '');
+    const book = safeHref(schema === 'property' ? ratesUrl(d) : null);
+    if (editorial) actions.replaceChildren(await ratesBar(l));
+    else actions.replaceChildren(book ? h('a', { class: 'btn btn-primary', href: book }, l.checkRates) : '');
+    ambient(block, media, schema === 'property' ? d.heroVideo : null, l);
 
     showImage(media, d.image, firstSrc, l);
   });

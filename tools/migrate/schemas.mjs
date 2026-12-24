@@ -1,4 +1,4 @@
-// The five Four Seasons models, in the Structured Content standard (document schemas), with the
+// The six Four Seasons models, in the Structured Content standard (document schemas), with the
 // shared metadata fields every model adds through "x-metadata" (sc-studio core/model/metadata-schema.js).
 // Writes tools/migrate/schemas/<name>.json and validates each with @adobe/da-sc-sdk.
 // Usage: node tools/migrate/schemas.mjs
@@ -17,7 +17,7 @@ const ref = (title, schema) => text(title, { 'x-reference': { schemas: [schema] 
 const url = (title) => text(title, { format: 'uri' });
 
 // Delivered fields live in the record's metadata; internal ones at /.metadata/<path>, never delivered.
-const metadataFields = ({ governance = true } = {}) => ({
+const metadataFields = ({ governance = true, video = false } = {}) => ({
   type: 'object',
   title: 'Metadata',
   properties: {
@@ -31,6 +31,7 @@ const metadataFields = ({ governance = true } = {}) => ({
     }),
     sourceUrl: text('Source page', { format: 'uri', 'x-internal': true }),
     imageSourceUrl: text('Image source', { format: 'uri', 'x-internal': true }),
+    ...(video && { videoSourceUrl: text('Film source', { format: 'uri', 'x-internal': true }) }),
     migratedAt: text('Migrated at', { format: 'date-time', 'x-internal': true }),
   },
 });
@@ -68,13 +69,16 @@ export const schemas = {
       summary: longText('Summary'),
       amenities: list('Amenities', 'Amenity', { 'x-translatable': true }),
       image: image(),
+      heroVideo: url('Hero film (ambient video, MP4)'),
       experiences: refs('Experiences', 'Experience', 'experience'),
       restaurants: refs('Restaurants', 'Restaurant', 'restaurant'),
       offers: refs('Offers', 'Offer', 'offer'),
       spa: { type: 'object', title: 'Spa', properties: { summary: longText('Summary'), url: url('URL') } },
+      rooms: refs('Rooms and suites', 'Room', 'room'),
+      hotelCode: text('Hotel code (reservations)'),
       bookingUrl: url('Booking URL'),
     },
-  }),
+  }, { video: true }),
   experience: doc('Guest experience', {
     required: ['title', 'category', 'property', 'owner', 'reviewDate'],
     properties: {
@@ -139,6 +143,24 @@ export const schemas = {
       image: image(),
       cta: { type: 'object', title: 'Button', properties: { label: text('Label', { 'x-translatable': true }), url: url('URL') } },
       experiences: refs('Experiences', 'Experience', 'experience'),
+    },
+  }),
+  room: doc('Room or suite', {
+    required: ['name', 'property'],
+    properties: {
+      name: text('Name', { 'x-translatable': true }),
+      kind: text('Kind', { enum: ['room', 'suite', 'villa', 'bungalow'] }),
+      summary: longText('Summary'),
+      size: text('Size', { 'x-translatable': true }),
+      sizeSquareMetres: { type: 'integer', title: 'Size (m²)', minimum: 1 },
+      beds: list('Beds', 'Bed', { 'x-translatable': true }),
+      occupancy: list('Occupancy', 'Option', { 'x-translatable': true }),
+      views: text('Views', { 'x-translatable': true }),
+      bathroom: text('Bathroom', { 'x-translatable': true }),
+      features: list('Unique features', 'Feature', { 'x-translatable': true }),
+      property: ref('Property', 'property'),
+      image: image(),
+      bookingUrl: url('Booking URL'),
     },
   }),
   campaign: doc('Campaign', {

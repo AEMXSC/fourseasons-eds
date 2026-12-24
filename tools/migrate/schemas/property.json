@@ -73,6 +73,11 @@
           "$ref": "https://headless.adobe.net/schemas/shared/image/versions/1.1.0",
           "title": "Image"
         },
+        "heroVideo": {
+          "type": "string",
+          "title": "Hero film (ambient video, MP4)",
+          "format": "uri"
+        },
         "experiences": {
           "type": "array",
           "title": "Experiences",
@@ -128,6 +133,23 @@
               "format": "uri"
             }
           }
+        },
+        "rooms": {
+          "type": "array",
+          "title": "Rooms and suites",
+          "items": {
+            "type": "string",
+            "title": "Room",
+            "x-reference": {
+              "schemas": [
+                "room"
+              ]
+            }
+          }
+        },
+        "hotelCode": {
+          "type": "string",
+          "title": "Hotel code (reservations)"
         },
         "bookingUrl": {
           "type": "string",
@@ -188,6 +210,12 @@
         "imageSourceUrl": {
           "type": "string",
           "title": "Image source",
+          "format": "uri",
+          "x-internal": true
+        },
+        "videoSourceUrl": {
+          "type": "string",
+          "title": "Film source",
           "format": "uri",
           "x-internal": true
         },

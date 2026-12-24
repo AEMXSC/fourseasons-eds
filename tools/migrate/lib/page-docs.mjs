@@ -31,16 +31,19 @@ const metadata = (rows) => block('metadata', rows.filter(([, v]) => v).map(([k, 
  */
 const BODY = {
   property: () => [
-    ['experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),
+    ['rooms', 'experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),
     block('booking'),
   ],
   experience: () => [block('facts') + block('related'), block('booking')],
   restaurant: () => [block('facts') + block('related')],
   offer: () => [block('facts') + block('related')],
+  room: () => [block('facts') + block('related'), block('booking')],
   campaign: () => [block('chapter', [['source', 'properties']]), block('booking')],
 };
 
-const TITLE = { property: 'name', restaurant: 'name', offer: 'headline', campaign: 'name' };
+const TITLE = {
+  property: 'name', restaurant: 'name', offer: 'headline', campaign: 'name', room: 'name',
+};
 const LEDE = { property: 'summary', campaign: 'messaging' };
 
 /** A record's page: film from the record, the template's blocks, and page metadata. */

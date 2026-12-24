@@ -1,7 +1,8 @@
 // Crawl the inventory through stardust's paced live browser. Resumable: a cached page is skipped.
 //   property / restaurant / offer  -> server HTML  out/pages/<recordPath>.html
 //   experience                     -> product feed out/pages/<recordPath>.json (the page renders from it)
-// Usage: node tools/migrate/crawl.mjs [--only <type>] [--limit N]
+//   room                           -> server HTML  out/pages/<recordPath>.html
+// Usage: node tools/migrate/crawl.mjs [--only <type>] [--limit N] [--inventory <file>]
 import fs from 'node:fs';
 import path from 'node:path';
 import { openBrowser, newLiveContext, gotoLive } from './lib/stardust/browser.mjs';
@@ -12,14 +13,17 @@ const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const limit = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) : Infinity;
 
-const inv = JSON.parse(fs.readFileSync('tools/migrate/out/inventory.json', 'utf8'));
+const invFile = args.includes('--inventory') ? args[args.indexOf('--inventory') + 1] : 'tools/migrate/out/inventory.json';
+const inv = JSON.parse(fs.readFileSync(invFile, 'utf8'));
 const fileOf = (r) => `${OUT}${r.recordPath}.${r.type === 'experience' ? 'json' : 'html'}`;
 const sleep = (ms) => new Promise((res) => { setTimeout(res, ms); });
 const log = fs.createWriteStream('tools/migrate/out/crawl-log.jsonl', { flags: 'a' });
 const record = (entry) => log.write(`${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`);
 
 // Property homes first: their HTML carries the owsCode the experience feed needs.
-const order = { property: 0, restaurant: 1, offer: 2, experience: 3 };
+const order = {
+  property: 0, restaurant: 1, offer: 2, room: 2, experience: 3,
+};
 const queue = inv.rows
   .filter((r) => !only || r.type === only || (only === 'experience' && r.type === 'property'))
   .sort((a, b) => order[a.type] - order[b.type]);

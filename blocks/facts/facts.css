@@ -50,6 +50,10 @@ main .facts .fact dd {
   font: 300 var(--heading-md) / 1.2 var(--font-display);
 }
 
+main .facts .fact dd.long {
+  font: 400 var(--body) / var(--line-height-body) var(--font-text);
+}
+
 main .facts .fact dd a {
   color: var(--color-bone);
   text-decoration-color: var(--color-sunrise);

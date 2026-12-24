@@ -3,6 +3,7 @@
  *   experience  up to three more at the same property, then the same category at other properties
  *   restaurant  the property's other restaurants
  *   offer       the property's other offers
+ *   room        the property's other rooms and suites
  * Authored rows (optional): title | heading text; limit | number of rows (default 6).
  */
 import {
@@ -23,7 +24,7 @@ async function relatedPaths(path, rec) {
     const elsewhere = others.filter((r) => r.property !== d.property && r.category === d.category);
     return [...here, ...elsewhere].map((r) => r.path);
   }
-  const field = { restaurant: 'restaurants', offer: 'offers' }[schema];
+  const field = { restaurant: 'restaurants', offer: 'offers', room: 'rooms' }[schema];
   if (!field || !d.property) return [];
   const property = await getRecord(d.property);
   return (property?.data?.[field] || []).filter((p) => p !== path);

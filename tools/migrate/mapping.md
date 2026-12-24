@@ -1,6 +1,6 @@
 # fourseasons.com → structured records: field mapping
 
-How each record field is filled from the source site. A field the source doesn't have stays empty; nothing is made up. Code: [`lib/html-mappers.mjs`](lib/html-mappers.mjs) (server-rendered pages) and [`lib/feed-mapper.mjs`](lib/feed-mapper.mjs) (experiences).
+How each record field is filled from the source site. A field the source doesn't have stays empty; nothing is made up. Code: [`lib/html-mappers.mjs`](lib/html-mappers.mjs) (server-rendered pages), [`lib/feed-mapper.mjs`](lib/feed-mapper.mjs) (experiences), [`rooms-map.mjs`](rooms-map.mjs) (rooms) and [`videos.mjs`](videos.mjs) (hero films).
 
 ## Scope
 
@@ -9,7 +9,8 @@ How each record field is filled from the source site. A field the source doesn't
 | Properties | Maui, Oahu, Lanai, Hualalai, Bora Bora, Paris, New York, Tokyo (Marunouchi), Tokyo at Otemachi, Kyoto |
 | Source list | `https://www.fourseasons.com/en/<property>/sitemap.xml` |
 | In scope per property | the home page; every `/dining/restaurants/*/`, `/dining/lounges/*/` and `/dining/bars/*/` page; every `/offers/*/` page; 10 `/experiences/<category>/<item>/` pages, taken round-robin across categories |
-| Out of scope | menus, rooms, spa treatments, meetings, weddings, landing pages (linked from the records, not migrated) |
+| Rooms (second pass) | every `/<property>/accommodations/<group>/<room>/` page in the sitemap, except accessible-room pages ([`rooms-inventory.mjs`](rooms-inventory.mjs)) |
+| Out of scope | menus, spa treatments, meetings, weddings, landing pages (linked from the records, not migrated) |
 | Crawl | headed Chrome through Stardust's live session (the site refuses plain HTTP clients), one request every 10 s (`robots.txt` Crawl-delay) |
 
 Counts per run: `out/inventory.json` (found and selected) and `out/report.json` (crawled, mapped, valid, failures).
@@ -22,6 +23,7 @@ Counts per run: `out/inventory.json` (found and selected) and `out/report.json` 
 | `/<property>/dining/restaurants/<name>/` (and `lounges`, `bars`) | `/restaurants/<property>-<name>` |
 | `/<property>/offers/<name>/` | `/offers/<property>-<name>` |
 | `/<property>/experiences/<category>/<name>/` | `/experiences/<property>-<name>` |
+| `/<property>/accommodations/<group>/<room>/` | `/rooms/<property>-<room>` |
 
 `_` becomes `-` in record names. The page keeps its original URL on the new site, underscores and trailing slash included (Helix 6 serves `/maui/dining/lounges/lobby_lounge/` as is), so no redirect is needed for a migrated page.
 
@@ -40,9 +42,13 @@ Counts per run: `out/inventory.json` (found and selected) and `out/report.json` 
 | `phone` | JSON-LD `telephone`, with the doubled country code fixed (`+1 1 (808)…` → `+1 (808)…`) |
 | `summary` | JSON-LD `Hotel.description`; else `meta[name=description]` |
 | `image` | JSON-LD `Hotel.image`; else the first content image (when JSON-LD gives the logo) |
-| `restaurants`, `offers`, `experiences` | the records migrated for this property |
+| `restaurants`, `offers`, `experiences`, `rooms` | the records migrated for this property |
+| `hotelCode` | the `hotelCode=` of the room pages' reservations links (e.g. Maui `OGG516`) |
+| `heroVideo` | the hero's ambient film (the `video/mp4` `<source>` in `.Hero-video`), re-encoded and on this site's media; New York has none |
 | `spa.url` | `/<property>/spa/` when the sitemap lists it |
 | `bookingUrl` | the property's home page |
+
+The site's Check rates links use `hotelCode`: `https://reservations.fourseasons.com/en?hotelCode=<code>` opens "Plan your stay" with the hotel chosen. Date parameters are not used: their format is not documented.
 
 ## Restaurant (`/dining/restaurants|lounges|bars/<name>/`, server HTML)
 
@@ -74,6 +80,30 @@ Counts per run: `out/inventory.json` (found and selected) and `out/report.json` 
 | `cta` | the first "Check Rates" / "Book Now" link (the reservations deep link with the rate plan code) |
 | `layout` | `card` (the hero offers are authored as `featured`) |
 | `image` | the `StandardHero` image |
+
+## Room (`/accommodations/<group>/<room>/`, server HTML)
+
+| Field | Source |
+|---|---|
+| `name` | `h1` |
+| `kind` | the URL group: a group naming bungalows → `bungalow`, villas → `villa`, suites → `suite`; any other → `room` |
+| `summary` | `.Introduction-text`; else `meta[name=description]` |
+| `size` | the first line of the "Size" detail ("600 sq.ft. (56 m²), plus lanai") |
+| `sizeSquareMetres` | the first metric figure in `size`, rounded; a range keeps its smaller end |
+| `beds`, `occupancy`, `features` | the "Beds", "Occupancy" and "Unique Features" detail lists, one item per line |
+| `views`, `bathroom` | the "Views" and "Bathroom" details |
+| `property` | the property record |
+| `bookingUrl` | the room's reservations deep link (`…?hotelCode=OGG516&roomOwsCodes=P1K,P2Q`), only when it is on reservations.fourseasons.com |
+| `image` | the `.Hero` image (1800 px rendition) |
+
+Details are read by their item class (`RoomDetailsList-item-beds`, `-occupancy`, `-size`, `-bathrooms`, `-views`, `-unique`); "Decor" is not kept. Category pages that share the URL scheme (they list rooms instead of describing one) are skipped. Run: 159 crawled, 156 records, 3 category pages; 15 without a booking link, 2 without a photo (their page opens on the hotel's photo).
+
+## Hero films
+
+- The mp4 `<source>` of the property hero's ambient video, fetched once through the live browser; the source stays at the property's internal `videoSourceUrl`.
+- Re-encoded for the web: H.264 (Maui's source is HEVC, which not every browser plays), no audio, faststart, 1600 px wide, CRF 28 or more until under 4.5 MB. The Source Bus refuses a 5.6 MB upload (HTTP 413), well below aem.live's 36 MB file limit.
+- Saved to media as `/media/fs/<property>/film.mp4`; the record holds its hashed aem.live URL. 3.0–4.1 MB each.
+- Shown on wide screens only, after the page has loaded, never with reduced motion or Save-Data; the photograph stays the LCP image. A control pauses it (WCAG 2.2.2).
 
 ## Experience (`/experiences/<category>/<name>/`, product feed)
 

@@ -1,6 +1,6 @@
 // Download each record's image (out/images.json) through the paced live browser, strip any C2PA
 // manifest (JPEG APP11 / JUMBF segments), and save it to out/media/<property>/<slug>.jpg.
-// Resumable. Usage: node tools/migrate/images.mjs
+// Resumable. Usage: node tools/migrate/images.mjs [--list out/rooms-images.json]
 import fs from 'node:fs';
 import path from 'node:path';
 import { openBrowser, newLiveContext, gotoLive } from './lib/stardust/browser.mjs';
@@ -10,7 +10,9 @@ const PACE_MS = Number(process.env.STARDUST_LIVE_PACE_MS || 10000);
 const OUT = 'tools/migrate/out';
 const sleep = (ms) => new Promise((res) => { setTimeout(res, ms); });
 
-const list = JSON.parse(fs.readFileSync(`${OUT}/images.json`, 'utf8'));
+const args = process.argv.slice(2);
+const listFile = args.includes('--list') ? `${OUT}/${args[args.indexOf('--list') + 1].replace(/^out\//, '')}` : `${OUT}/images.json`;
+const list = JSON.parse(fs.readFileSync(listFile, 'utf8'));
 const fileOf = (img) => `${OUT}/${img.media.replace(/^\.\//, '')}`;
 const todo = list.filter((img) => !fs.existsSync(fileOf(img)));
 console.log(`${list.length} images, ${todo.length} to fetch`);

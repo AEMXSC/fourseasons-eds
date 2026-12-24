@@ -92,5 +92,15 @@ export default {
     body: 'Body',
     messaging: 'Messaging',
     image: 'Image',
+    // Rooms and suites (captured fourseasons.com detail headings), and the hero film control.
+    rooms: 'Rooms & Suites',
+    size: 'Size',
+    beds: 'Beds',
+    occupancy: 'Occupancy',
+    views: 'Views',
+    bathroom: 'Bathroom',
+    features: 'Unique features',
+    unitSquareMetres: 'm²',
+    filmToggle: 'Play or pause video',
   },
 };

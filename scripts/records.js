@@ -12,7 +12,7 @@
  */
 import { getMetadata } from './aem.js';
 
-const RECORD_PATH = /^\/(?:fr\/)?(?:properties|experiences|restaurants|offers|campaigns)\/[a-z0-9-]+$/;
+const RECORD_PATH = /^\/(?:fr\/)?(?:properties|experiences|restaurants|offers|rooms|campaigns)\/[a-z0-9-]+$/;
 const cache = new Map();
 const drafts = new Map();
 const listeners = new Set();
@@ -116,6 +116,19 @@ export function recordIndex() {
 export async function pageOf(path, record) {
   const row = (await recordIndex()).find((r) => r.path === normalizePath(path));
   return row?.page || record?.data?.bookingUrl || null;
+}
+
+/** Four Seasons' booking engine. */
+export const RESERVATIONS = 'https://reservations.fourseasons.com/en';
+
+/**
+ * The reservations page for a hotel: Four Seasons' booking engine opened on the hotel's code
+ * ("Plan your stay", property prefilled), else the record's own booking link.
+ */
+export function ratesUrl(property) {
+  const code = property?.hotelCode;
+  if (/^[A-Z0-9]{3,10}$/.test(code || '')) return `${RESERVATIONS}?hotelCode=${code}`;
+  return property?.bookingUrl || null;
 }
 
 let labelsPromise;

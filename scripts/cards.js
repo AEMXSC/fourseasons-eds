@@ -8,7 +8,9 @@ import {
   getRecords, pageOf, markRecord, markField, duration, schedule, money, recordIndex,
 } from './records.js';
 
-const TITLE = { property: 'name', restaurant: 'name', offer: 'headline' };
+const TITLE = {
+  property: 'name', restaurant: 'name', offer: 'headline', room: 'name',
+};
 const CARD_IMG = [{ media: '(min-width: 600px)', width: '750' }, { width: '750' }];
 
 async function metaOf(schema, d, l) {
@@ -23,6 +25,7 @@ async function metaOf(schema, d, l) {
     }
     case 'offer': return d.validity || '';
     case 'property': return [d.city, d.country].filter(Boolean).join(' · ');
+    case 'room': return [d.sizeSquareMetres ? `${d.sizeSquareMetres} ${l.unitSquareMetres}` : '', d.views].filter(Boolean).join(' · ');
     default: return '';
   }
 }

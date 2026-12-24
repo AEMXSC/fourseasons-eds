@@ -2,7 +2,7 @@
  * Design C page runtime, loaded after the lazy sections (non-critical):
  *  - arrival motion: below-the-fold [data-anim] elements rise in; on-screen content is never
  *    hidden, and reduced motion / Save-Data get none. The film image drifts (parallax).
- *  - JSON-LD for the page record (Hotel, TouristTrip, Restaurant, Offer).
+ *  - JSON-LD for the page record (Hotel, HotelRoom, TouristTrip, Restaurant, Offer).
  *  - EW Live Preview, when the page is framed by it (SC Studio's bridge is in head.html).
  */
 import {
@@ -56,6 +56,10 @@ async function jsonLd() {
     }),
     offer: () => ({
       '@type': 'Offer', name: d.headline, description: d.body, validThrough: d.ends, url: d.cta?.url || url, image, offeredBy: place(property),
+    }),
+    room: () => ({
+      '@type': 'HotelRoom', name: d.name, description: d.summary, image, url, bed: d.beds?.join('; '), containedInPlace: place(property),
+      floorSize: d.sizeSquareMetres ? { '@type': 'QuantitativeValue', value: d.sizeSquareMetres, unitCode: 'MTK' } : undefined,
     }),
     campaign: () => ({ '@type': 'ItemList', name: d.name, description: d.messaging, url }),
   }[rec.metadata?.schemaName];
