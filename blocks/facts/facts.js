@@ -55,9 +55,9 @@ function roomFacts(d, property, l, propertyHref) {
   ];
 }
 
-// A labelled list (h3 + ul) when the record has items for it.
+// A labelled list (h2 + ul) when the record has items for it; h2, as the page's h1 is the film's.
 const titled = (d, field, l) => (d[field]?.length
-  ? [h('h3', { class: 'label' }, l[field]), list(d[field], field, l[field])]
+  ? [h('h2', { class: 'label' }, l[field]), list(d[field], field, l[field])]
   : []);
 
 function extras(schema, d, l) {
