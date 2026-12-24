@@ -4,7 +4,7 @@
  * The block needs no authored content.
  */
 import {
-  pageRecordPath, getRecord, watch, markRecord, markField, labels, duration, pageOf,
+  pageRecordPath, getRecord, watch, markRecord, markField, labels, duration, schedule, pageOf,
 } from '../../scripts/records.js';
 import { h, safeHref } from '../../scripts/ui.js';
 
@@ -28,7 +28,7 @@ const where = (name, href) => (href ? h('a', { href }, name) : name);
 function experienceFacts(d, property, l, propertyHref) {
   return [
     fact(l.duration, duration(d.durationMinutes, l), 'durationMinutes', { edit: false, label: l.duration }),
-    fact(l.when, d.schedule, 'schedule', { label: l.when }),
+    fact(l.when, schedule(d.schedule), 'schedule', { label: l.when, edit: schedule(d.schedule) === d.schedule }),
     fact(l.price, money(d.price, l), 'price', { edit: false, label: l.price }),
     fact(l.where, property?.name && where(property.name, propertyHref), null),
   ];

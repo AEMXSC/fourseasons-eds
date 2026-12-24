@@ -134,6 +134,45 @@ export function duration(minutes, l) {
   return m ? `${m} ${l.unitMinutes}` : '';
 }
 
+// The migrated schedules spell out weekdays in English ("All year round, Monday, Tuesday, …").
+const WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+// Short weekday names in the page language (Jan 1 2024 was a Monday).
+function dayNames() {
+  const fmt = new Intl.DateTimeFormat(document.documentElement.lang || 'en', { weekday: 'short', timeZone: 'UTC' });
+  return WEEKDAYS.map((_, i) => fmt.format(Date.UTC(2024, 0, 1 + i)));
+}
+
+// "Monday, Tuesday, Wednesday, Friday" -> "Mon–Wed, Fri"; all seven -> "Mon–Sun".
+function dayRanges(days) {
+  const names = dayNames();
+  const idx = WEEKDAYS.map((d, i) => (days.includes(d) ? i : -1)).filter((i) => i >= 0);
+  const runs = [];
+  idx.forEach((i) => {
+    const run = runs[runs.length - 1];
+    if (run && i === run[1] + 1) run[1] = i; else runs.push([i, i]);
+  });
+  return runs.map(([a, b]) => {
+    if (b - a >= 2) return `${names[a]}–${names[b]}`;
+    return a === b ? names[a] : `${names[a]}, ${names[b]}`;
+  }).join(', ');
+}
+
+/**
+ * A schedule as a short line: weekday lists become ranges, "All year round" and a "Varies" that
+ * repeats "Availability varies" are dropped. Text that is not a weekday list stays as it is.
+ */
+export function schedule(value) {
+  const parts = String(value || '').split(' · ').map((s) => s.trim()).filter(Boolean);
+  const out = parts.map((part) => {
+    const words = part.split(',').map((w) => w.trim().toLowerCase()).filter((w) => w !== 'all year round');
+    if (!words.length) return '';
+    return words.every((w) => WEEKDAYS.includes(w)) ? dayRanges(words) : part;
+  }).filter(Boolean);
+  const varies = out.some((p) => /availability varies/i.test(p));
+  return out.filter((p) => !(varies && /^varies$/i.test(p))).join(' · ');
+}
+
 /* ---------- editors ---------- */
 
 window.addEventListener('sc:draft', (e) => applyDraft(e.detail?.path, e.detail?.data));

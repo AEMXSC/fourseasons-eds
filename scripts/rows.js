@@ -4,7 +4,7 @@
  */
 import { h, safeHref } from './ui.js';
 import {
-  getRecords, pageOf, markRecord, markField, duration, recordIndex,
+  getRecords, pageOf, markRecord, markField, duration, schedule, recordIndex,
 } from './records.js';
 
 const titleField = (schema) => ({ property: 'name', restaurant: 'name', offer: 'headline' }[schema] || 'title');
@@ -14,9 +14,12 @@ async function metaOf(rec, l) {
   switch (rec.metadata?.schemaName) {
     case 'experience': {
       const city = (await recordIndex()).find((r) => r.path === d.property)?.city;
-      return [city, duration(d.durationMinutes, l), d.schedule].filter(Boolean).join(' · ');
+      return [city, duration(d.durationMinutes, l), schedule(d.schedule)].filter(Boolean).join(' · ');
     }
-    case 'restaurant': return [d.cuisine, d.hours?.[0] && `${d.hours[0].label} ${d.hours[0].value}`].filter(Boolean).join(' · ');
+    case 'restaurant': {
+      const hours = d.hours?.[0] && [d.hours[0].label, d.hours[0].value].filter(Boolean).join(' ');
+      return [d.cuisine, hours].filter(Boolean).join(' · ');
+    }
     case 'offer': return d.validity || '';
     case 'property': return [d.city, d.country].filter(Boolean).join(' · ');
     default: return '';
