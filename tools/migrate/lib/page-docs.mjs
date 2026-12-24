@@ -31,7 +31,8 @@ const metadata = (rows) => block('metadata', rows.filter(([, v]) => v).map(([k, 
  */
 const BODY = {
   property: () => [
-    ['rooms', 'experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),
+    block('chapter', [['source', 'rooms'], ['limit', '6']]),
+    ['experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),
     block('booking'),
   ],
   experience: () => [block('facts') + block('related'), block('booking')],

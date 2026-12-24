@@ -124,7 +124,7 @@ async function stepPages() {
 }
 
 // ---------- site: read-modify-write ----------
-const ROOMS_CHAPTER = '<div class="chapter"><div><div>source</div><div>rooms</div></div></div>';
+const ROOMS_CHAPTER = '<div class="chapter"><div><div>source</div><div>rooms</div></div><div><div>limit</div><div>6</div></div></div>';
 
 async function updateProperty(propPath, { rooms: list, hotelCode }) {
   const live = JSON.parse(await readSource(`${propPath}.json`));

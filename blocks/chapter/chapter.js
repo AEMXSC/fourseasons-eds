@@ -6,6 +6,7 @@
  *   record   | the record to read the list from (default: the page record)
  *   category | only experiences of this category (wellness, dining, adventure…)
  *   items    | record links, instead of source
+ *   limit    | show at most this many (e.g. 6 rooms on a property page)
  * A list renders as a heading, the intro and photo cards. With source "properties", each property
  * is a split chapter (photo beside its name, place and summary), alternating sides, linked to its
  * page. The last chapter on a page is "dawn": the night page ends on a Bone ground.
@@ -43,6 +44,7 @@ export default async function decorate(block) {
   const recordPath = normalizePath(cfg.record?.querySelector('a')?.getAttribute('href') || text(cfg.record)) || pageRecordPath();
   const authored = [...(cfg.items?.querySelectorAll('a') || [])].map((a) => normalizePath(new URL(a.href).pathname)).filter(Boolean);
   const title = text(cfg.title);
+  const limit = Number.parseInt(text(cfg.limit), 10) || 0;
   const intro = text(cfg.text);
   const chapters = [...document.querySelectorAll('main .chapter')];
   if (chapters.length > 1 && chapters.at(-1) === block) block.classList.add('dawn');
@@ -60,6 +62,10 @@ export default async function decorate(block) {
       const keep = recs.map((r) => r?.data?.category === category);
       paths = paths.filter((p, i) => keep[i]);
       recs = recs.filter((r, i) => keep[i]);
+    }
+    if (limit) {
+      paths = paths.slice(0, limit);
+      recs = recs.slice(0, limit);
     }
     if (!paths.length) { block.replaceChildren(); return; }
 
