@@ -39,17 +39,18 @@ main .booking .book-side {
   gap: var(--spacing-lg);
 }
 
+/* one row per item between hairlines, as in the facts plate (no dash markers) */
 main .booking .booking-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
 }
 
-main .booking .booking-list li::before {
-  content: "— ";
-  color: var(--color-sunrise);
+main .booking .booking-list li {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+  line-height: 1.5;
 }
 
 @media (width >= 600px) {
