@@ -4,7 +4,7 @@
  * The block needs no authored content.
  */
 import {
-  pageRecordPath, getRecord, watch, markRecord, markField, labels, duration,
+  pageRecordPath, getRecord, watch, markRecord, markField, labels, duration, pageOf,
 } from '../../scripts/records.js';
 import { h, safeHref } from '../../scripts/ui.js';
 
@@ -22,12 +22,15 @@ function money(price, l) {
   return `${l.from} ${n} ${price.unit ? (l[price.unit] || price.unit) : ''}`.trim();
 }
 
-function experienceFacts(d, property, l) {
+// The hotel, linked to its page on this site when it has one.
+const where = (name, href) => (href ? h('a', { href }, name) : name);
+
+function experienceFacts(d, property, l, propertyHref) {
   return [
     fact(l.duration, duration(d.durationMinutes, l), 'durationMinutes', { edit: false, label: l.duration }),
     fact(l.when, d.schedule, 'schedule', { label: l.when }),
     fact(l.price, money(d.price, l), 'price', { edit: false, label: l.price }),
-    fact(l.where, property?.name, null),
+    fact(l.where, property?.name && where(property.name, propertyHref), null),
   ];
 }
 
@@ -90,8 +93,9 @@ export default async function decorate(block) {
     const schema = rec.metadata?.schemaName;
     const d = rec.data;
     const property = d.property ? (await getRecord(d.property))?.data : null;
+    const propertyHref = d.property ? safeHref(await pageOf(d.property)) : null;
     const summaryField = schema === 'offer' ? 'body' : 'summary';
-    const rows = { experience: () => experienceFacts(d, property, l), restaurant: () => restaurantFacts(d, l), offer: () => offerFacts(d, l) }[schema]?.() || [];
+    const rows = { experience: () => experienceFacts(d, property, l, propertyHref), restaurant: () => restaurantFacts(d, l), offer: () => offerFacts(d, l) }[schema]?.() || [];
     block.replaceChildren(h('div', { class: 'plate', 'data-anim': true }, h('div', { class: 'detail-grid' },
       markField(h('p', { class: 'summary' }, d[summaryField]), summaryField, { type: 'richtext', label: l[summaryField] }),
       h('div', {}, h('dl', { class: 'facts' }, rows.filter(Boolean)), extras(schema, d, l), actions(schema, d, l, property)))));

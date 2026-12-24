@@ -25,7 +25,7 @@ main .facts .summary {
 
 main .facts dl.facts {
   margin: 0;
-  border-top: 1px solid var(--color-sunrise);
+  border-top: 1px solid color-mix(in srgb, var(--color-sunrise) 45%, transparent);
 }
 
 main .facts .fact {
@@ -48,6 +48,11 @@ main .facts h3.label {
 main .facts .fact dd {
   margin: 0;
   font: 300 var(--heading-md) / 1.2 var(--font-display);
+}
+
+main .facts .fact dd a {
+  color: var(--color-bone);
+  text-decoration-color: var(--color-sunrise);
 }
 
 main .facts h3.label {

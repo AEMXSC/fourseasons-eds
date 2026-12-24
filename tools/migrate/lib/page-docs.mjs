@@ -24,17 +24,19 @@ function film({ image, alt, title, lede }) {
 
 const metadata = (rows) => block('metadata', rows.filter(([, v]) => v).map(([k, v]) => [esc(k), esc(v)]));
 
-/** Blocks after the film, per page template (record model). */
+/**
+ * Sections after the film, per page template (record model). Booking is a full-bleed band, so it
+ * is always its own section: its section style (Lava rock, Sunrise keyline) must not reach the
+ * blocks before it.
+ */
 const BODY = {
   property: () => [
-    block('chapter', [['source', 'experiences']]),
-    block('chapter', [['source', 'restaurants']]),
-    block('chapter', [['source', 'offers']]),
+    ['experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),
     block('booking'),
   ],
-  experience: () => [block('facts'), block('related'), block('booking')],
-  restaurant: () => [block('facts'), block('related')],
-  offer: () => [block('facts'), block('related')],
+  experience: () => [block('facts') + block('related'), block('booking')],
+  restaurant: () => [block('facts') + block('related')],
+  offer: () => [block('facts') + block('related')],
   campaign: () => [block('chapter', [['source', 'properties']]), block('booking')],
 };
 
@@ -48,7 +50,7 @@ export function recordPage({ schema, recordPath, record, image }) {
   const title = d[TITLE[schema] || 'title'];
   return doc([
     film({ image, alt: d.image?.alt, title, lede: d[LEDE[schema]] }),
-    BODY[schema]().join(''),
+    ...BODY[schema](),
     metadata([
       ['Title', m.seoTitle || title],
       ['Description', m.seoDescription || d.summary || d.body || d.messaging],
@@ -65,7 +67,7 @@ export function recordPage({ schema, recordPath, record, image }) {
 export function previewPage(schema) {
   return doc([
     block('film'),
-    BODY[schema]().join(''),
+    ...BODY[schema](),
     metadata([['Template', schema], ['Robots', 'noindex, nofollow']]),
   ]);
 }
@@ -83,8 +85,8 @@ export function homePage({ campaignPath, campaign, image, home, properties }) {
         ['items', home.experiences.map((p) => `<p>${link(p)}</p>`).join('')]]),
       block('chapter', [['source', 'properties'], ['record', link(campaignPath)]]),
       block('chapter', [['title', esc(home.allHotels)], ['items', properties.map((p) => `<p>${link(p)}</p>`).join('')]]),
-      block('booking'),
     ].join(''),
+    block('booking'),
     metadata([
       ['Title', home.seoTitle], ['Description', home.seoDescription], ['Template', 'home'], ['Record', campaignPath],
     ]),

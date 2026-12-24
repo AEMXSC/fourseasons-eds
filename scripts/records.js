@@ -128,13 +128,10 @@ export async function labels() {
   return labelsPromise;
 }
 
-/** "{n} hours" style label from minutes, using the placeholders' unit words. */
+/** "90 min": the record's minutes as they are, with the placeholders' unit word (Design C). */
 export function duration(minutes, l) {
   const m = Number(minutes);
-  if (!m) return '';
-  if (m % 60 === 0) return `${m / 60} ${m === 60 ? l.unitHour : l.unitHours}`;
-  if (m > 60) return `${(m / 60).toFixed(1).replace(/\.0$/, '')} ${l.unitHours}`;
-  return `${m} ${l.unitMinutes}`;
+  return m ? `${m} ${l.unitMinutes}` : '';
 }
 
 /* ---------- editors ---------- */
