@@ -13,10 +13,11 @@ export default {
   },
   nav: {
     brand: 'Four Seasons',
+    // Links stay on this site. { hotels: true }: a nested list of every hotel page (record index).
     links: [
-      ['Hotels & Resorts', 'https://www.fourseasons.com/find_a_hotel_or_resort/'],
-      ['Dining', 'https://www.fourseasons.com/dining/'],
-      ['Residences', 'https://www.fourseasons.com/residences/private_residences/'],
+      ['Destinations', { hotels: true }],
+      ['Offers', '/offers/'],
+      ['Dining', '/dining/'],
     ],
     action: ['Check rates', 'https://reservations.fourseasons.com/en?cawConfig.customBooker=true'],
   },
@@ -102,5 +103,6 @@ export default {
     features: 'Unique features',
     unitSquareMetres: 'm²',
     filmToggle: 'Play or pause video',
+    menu: 'Menu',
   },
 };

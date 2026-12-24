@@ -63,7 +63,7 @@
   --spacing-m: 20px;
   --max-width-site: var(--max-width);
   --icon-size: 24px;
-  --header-height: 105px;
+  --header-height: 65px;
 }
 
 /* metric-matched fallbacks keep the layout still while the licensed fonts load */

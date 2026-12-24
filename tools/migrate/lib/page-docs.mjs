@@ -96,12 +96,36 @@ export function homePage({ campaignPath, campaign, image, home, properties }) {
   ]);
 }
 
-/** /nav: the home link (its text is the logo's alt), the links, the action. */
-export const navDoc = ({ brand, links, action }) => doc([
+/**
+ * /nav: the home link (its text is the logo's alt), the links, the action. A link whose target is
+ * { hotels: true } becomes its label over a nested list of hotels ([name, page] pairs).
+ */
+export const navDoc = ({ brand, links, action }, hotels = []) => doc([
   `<p>${link('/', brand)}</p>`,
-  `<ul>${links.map(([t, u]) => `<li>${link(u, t)}</li>`).join('')}</ul>`,
+  `<ul>${links.map(([t, u]) => (u?.hotels
+    ? `<li>${esc(t)}<ul>${hotels.map(([n, pg]) => `<li>${link(pg, n)}</li>`).join('')}</ul></li>`
+    : `<li>${link(u, t)}</li>`)).join('')}</ul>`,
   `<p>${link(action[1], action[0])}</p>`,
 ]);
+
+/**
+ * A listing page (/dining/, /offers/): a film with the page title, then one chapter per group,
+ * each { title, record, source } (a hotel's list) or { title, items } (record links).
+ */
+export function listingPage({
+  title, image, alt, seoTitle, chapters,
+}) {
+  return doc([
+    film({ image, alt, title }),
+    chapters.map((c) => block('chapter', [
+      c.title && ['title', esc(c.title)],
+      c.record && ['record', link(c.record)],
+      c.source && ['source', esc(c.source)],
+      c.items && ['items', c.items.map((x) => `<p>${link(x)}</p>`).join('')],
+    ].filter(Boolean))).join(''),
+    metadata([['Title', seoTitle], ['Template', 'listing']]),
+  ]);
+}
 
 /** /footer: one section per column (heading + list), then the legal list and copyright line. */
 export const footerDoc = ({ columns, legal, copyright }) => doc([

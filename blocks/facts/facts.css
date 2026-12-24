@@ -17,10 +17,12 @@ main .facts .detail-grid {
   gap: var(--spacing-xl);
 }
 
+/* upright and wide enough to read: italic Garamond in a narrow column reads slow and small */
 main .facts .summary {
-  font: italic 400 var(--body) / 1.6 var(--font-text);
+  margin: 0;
+  font: 400 var(--body) / 1.65 var(--font-text);
   text-wrap: pretty;
-  max-width: 40ch;
+  max-width: 60ch;
 }
 
 main .facts dl.facts {
@@ -63,17 +65,18 @@ main .facts h2.label {
   margin: var(--spacing-lg) 0 var(--spacing-sm);
 }
 
+/* one row per item, on the plate's keylines (quieter than the facts' own) */
 main .facts .fact-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
 }
 
-main .facts .fact-list li::before {
-  content: "— ";
-  color: var(--color-sunrise);
+main .facts .fact-list li {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+  line-height: 1.5;
 }
 
 main .facts .caption {
@@ -104,7 +107,14 @@ main .facts .actions {
 
 @media (width >= 900px) {
   main .facts .detail-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--spacing-2xl);
+  }
+
+  /* the summary stays in view beside a long fact list */
+  main .facts .summary {
+    position: sticky;
+    top: calc(var(--header-height, 72px) + var(--spacing-lg));
+    align-self: start;
   }
 }

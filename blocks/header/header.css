@@ -1,4 +1,4 @@
-/* Header (Design C): night bar, Bone logo, Sunrise action. */
+/* Header (Design C): night bar, Bone logo, the site's links, a Sunrise action. */
 header {
   position: sticky;
   top: 0;
@@ -8,17 +8,19 @@ header {
 }
 
 header .header .header-row {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--spacing-md);
+  gap: var(--spacing-md);
   max-width: var(--max-width);
+  min-height: 64px;
   margin: 0 auto;
-  padding: 8px 20px 0;
+  padding: 0 20px;
 }
 
 header .header .brand {
   flex: none;
+  margin-right: auto;
   padding: 8px 0;
 }
 
@@ -28,49 +30,209 @@ header .header .brand img {
   height: auto;
 }
 
+/* narrow: the links open as a panel under the bar */
 header .header .nav {
-  display: flex;
-  gap: var(--spacing-lg);
-  order: 3;
-  width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100svh - 64px);
+  overflow-y: auto;
+  padding: var(--spacing-sm) 20px var(--spacing-lg);
+  background: var(--color-basalt);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 12%, transparent);
 }
 
-header .header .nav a {
-  font: 700 11px / 1 var(--font-ui);
-  letter-spacing: 3px;
+header .header .nav[hidden],
+header .header .nav-menu[hidden] {
+  display: none;
+}
+
+header .header .nav-list,
+header .header .nav-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header .header .nav-list > li {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 12%, transparent);
+}
+
+/* the nav reads as navigation, not as a label: larger, lighter, less tracking */
+header .header .nav-list > li > a,
+header .header .nav-disclosure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 13px / 1 var(--font-ui);
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--color-bone);
   text-decoration: none;
-  padding: 16px 0;
   white-space: nowrap;
+  cursor: pointer;
 }
 
-header .header .nav a:hover {
+header .header .nav-disclosure::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentcolor;
+  border-bottom: 1px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s var(--ease-out-cubic);
+}
+
+header .header .nav-disclosure[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+header .header .nav-list > li > a:hover,
+header .header .nav-disclosure:hover,
+header .header .nav-menu a:hover {
   color: var(--color-sunrise);
 }
 
-header .header .header-actions {
-  margin-left: auto;
+header .header .nav-menu {
+  padding: 0 0 var(--spacing-md);
+}
+
+header .header .nav-menu a {
+  display: block;
+  padding: 10px 0;
+  font: 400 18px / 1.3 var(--font-text);
+  color: var(--color-bone);
+  text-decoration: none;
+}
+
+header .header .header-actions .btn {
+  padding-inline: 16px;
+}
+
+header .header .nav-toggle {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-bone);
+  cursor: pointer;
+}
+
+/* two bars; open, they cross */
+header .header .nav-toggle-icon,
+header .header .nav-toggle-icon::after {
+  position: absolute;
+  left: 11px;
+  width: 22px;
+  height: 1px;
+  background: currentcolor;
+  transition: transform 0.2s var(--ease-out-cubic);
+}
+
+header .header .nav-toggle-icon {
+  top: 18px;
+}
+
+header .header .nav-toggle-icon::after {
+  content: "";
+  left: 0;
+  top: 7px;
+}
+
+header .header .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+header .header .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
+  transform: translateY(-7px) rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header .header .nav-disclosure::after,
+  header .header .nav-toggle-icon,
+  header .header .nav-toggle-icon::after {
+    transition: none;
+  }
 }
 
 @media (width >= 600px) {
   header .header .header-row {
-    flex-wrap: nowrap;
-    gap: var(--spacing-xl);
     min-height: 72px;
     padding: 0 var(--spacing-xl);
   }
 
   header .header .nav {
-    order: 0;
-    width: auto;
-    margin-right: auto;
-    overflow: visible;
+    padding-inline: var(--spacing-xl);
   }
 
-  header .header .header-actions {
-    margin-left: 0;
+  header .header .header-actions .btn {
+    padding-inline: 22px;
+  }
+}
+
+/* wide: links inline beside the logo; a menu drops below the bar */
+@media (width >= 900px) {
+  header .header .header-row {
+    gap: var(--spacing-xl);
+  }
+
+  header .header .brand {
+    margin-right: 0;
+  }
+
+  header .header .nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-right: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  header .header .nav-list {
+    display: flex;
+    gap: var(--spacing-lg);
+  }
+
+  header .header .nav-list > li {
+    position: relative;
+    border: 0;
+  }
+
+  header .header .nav-list > li > a,
+  header .header .nav-disclosure {
+    min-height: 72px;
+  }
+
+  header .header .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: calc(var(--spacing-lg) * -1);
+    width: max-content;
+    max-width: min(760px, 90vw);
+    columns: 2;
+    column-gap: var(--spacing-xl);
+    padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+    background: var(--color-lava-rock);
+    border: 1px solid color-mix(in srgb, var(--color-bone) 12%, transparent);
+    border-top: 1px solid var(--color-sunrise);
+  }
+
+  header .header .nav-menu li {
+    break-inside: avoid;
+  }
+
+  header .header .nav-toggle {
+    display: none;
   }
 }

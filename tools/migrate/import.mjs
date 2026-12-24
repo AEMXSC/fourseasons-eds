@@ -154,7 +154,8 @@ async function stepSite() {
     campaignPath: HOME_RECORD, campaign, image: pageImage(campaign), home: SITE_COPY.home, properties,
   }), 'text/html', '/');
   for (const schema of Object.values(SCHEMA_OF)) await put(`/preview/${schema}.html`, previewPage(schema), 'text/html', `/preview/${schema}`);
-  await put('/nav.html', navDoc(SITE_COPY.nav), 'text/html', '/nav');
+  const hotels = properties.filter((p) => pages.get(p)).map((p) => [records.get(p).data.name, pages.get(p)]);
+  await put('/nav.html', navDoc(SITE_COPY.nav, hotels), 'text/html', '/nav');
   await put('/footer.html', footerDoc(SITE_COPY.footer), 'text/html', '/footer');
   await put('/placeholders.json', sheet(Object.entries(SITE_COPY.labels).map(([Key, Text]) => ({ Key, Text }))), 'application/json', '/placeholders.json');
   await put('/records-index.json', sheet(indexRows()), 'application/json', '/records-index.json');
