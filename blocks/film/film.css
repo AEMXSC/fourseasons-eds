@@ -137,9 +137,14 @@ main .film .film-crumbs {
 
 main .film .hero-title {
   margin: 0;
-  font: 300 clamp(3.25rem, 7vw + 1rem, var(--heading-xxl)) / var(--line-height-heading) var(--font-display);
+  font: 300 clamp(3.25rem, min(7vw + 1rem, 10svh), var(--heading-xxl)) / var(--line-height-heading) var(--font-display);
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+/* the place label sits on the photograph: Bone, not Ash, to stay readable */
+main .film .keyline .label {
+  color: var(--color-bone);
 }
 
 main .film .place {

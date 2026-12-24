@@ -265,7 +265,8 @@ a.button.primary:hover {
   align-items: center;
 }
 
-.crumbs li + li::before {
+/* the separator ends its item, so a wrapped trail never starts a line with it */
+.crumbs li:not(:last-child)::after {
   content: "/";
   padding: 0 10px;
 }

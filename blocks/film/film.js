@@ -77,6 +77,25 @@ function ambient(block, media, src, l) {
   });
 }
 
+// The keyline hugs the title: a wrapped heading keeps its full box width, so trim it to the longest line.
+function hug(block, title) {
+  const fit = () => {
+    title.style.maxWidth = '';
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    const right = Math.max(...[...range.getClientRects()].map((r) => r.right));
+    const { left } = title.getBoundingClientRect();
+    if (Number.isFinite(right)) title.style.maxWidth = `${Math.ceil(right - left) + 1}px`;
+  };
+  let width = 0;
+  new ResizeObserver(([entry]) => {
+    const w = Math.round(entry.contentRect.width);
+    if (w !== width) { width = w; fit(); }
+  }).observe(block);
+  document.fonts?.addEventListener('loadingdone', fit); // fonts load after LCP: refit once Saol arrives
+  return fit;
+}
+
 // Check rates for any hotel: a GET form, so the reservations URL is built without script.
 async function ratesBar(l) {
   const rows = (await recordIndex()).filter((r) => r.schema === 'property');
@@ -103,6 +122,7 @@ export default async function decorate(block) {
   const actions = h('div', { class: 'hero-actions' });
   const top = h('div', { class: 'film-crumbs' });
   block.replaceChildren(media, h('div', { class: 'film-body' }, top, keyline, lede, actions));
+  const fit = hug(block, title);
 
   const path = pageRecordPath();
   if (!path) return;
@@ -120,6 +140,7 @@ export default async function decorate(block) {
     const tf = TITLE[schema] || 'title';
     if (!editorial) title.textContent = d[tf] || title.textContent;
     markField(title, editorial ? null : tf, { label: l[tf] });
+    fit();
 
     const property = d.property ? (await getRecord(d.property))?.data : null;
     label.textContent = schema === 'property' ? [d.city, d.country].filter(Boolean).join(' · ') : property?.name || '';
