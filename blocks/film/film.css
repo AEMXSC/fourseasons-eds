@@ -40,7 +40,11 @@ main .film::after {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgb(18 17 16 / 30%) 0%, rgb(18 17 16 / 50%) 40%, rgb(18 17 16 / 88%) 72%, rgb(18 17 16 / 95%) 100%);
+
+  /* the scrim sits behind the text (bottom and left), so the rest of the photograph stays bright */
+  background:
+    linear-gradient(0deg, rgb(18 17 16 / 92%) 0%, rgb(18 17 16 / 62%) 30%, rgb(18 17 16 / 18%) 62%, rgb(18 17 16 / 0%) 100%),
+    linear-gradient(90deg, rgb(18 17 16 / 45%) 0%, rgb(18 17 16 / 0%) 65%);
   opacity: calc(0.9 + var(--scrim, 0) * 0.1);
 }
 

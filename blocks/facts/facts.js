@@ -4,7 +4,7 @@
  * The block needs no authored content.
  */
 import {
-  pageRecordPath, getRecord, watch, markRecord, markField, labels, duration, schedule, pageOf,
+  pageRecordPath, getRecord, watch, markRecord, markField, labels, duration, schedule, money, pageOf,
 } from '../../scripts/records.js';
 import { h, safeHref } from '../../scripts/ui.js';
 
@@ -15,12 +15,6 @@ const fact = (term, value, field, opts) => (value
 const list = (items, field, label) => (items?.length
   ? markField(h('ul', { class: 'fact-list' }, items.map((x) => h('li', {}, x))), field, { label, edit: false })
   : null);
-
-function money(price, l) {
-  if (!price?.amount) return '';
-  const n = new Intl.NumberFormat(document.documentElement.lang, { style: 'currency', currency: price.currency, maximumFractionDigits: 0 }).format(price.amount);
-  return `${l.from} ${n} ${price.unit ? (l[price.unit] || price.unit) : ''}`.trim();
-}
 
 // The hotel, linked to its page on this site when it has one.
 const where = (name, href) => (href ? h('a', { href }, name) : name);
@@ -73,11 +67,13 @@ function extras(schema, d, l) {
 function actions(schema, d, l, property) {
   // Four Seasons Chat is per property (/<property>/chat/); the placeholders give a global fallback.
   const chat = property?.slug ? `https://www.fourseasons.com/${property.slug}/chat/` : safeHref(l.chatUrl);
+  const book = schema !== 'offer' && safeHref(d.bookingUrl) && d.bookingUrl !== window.location.href ? safeHref(d.bookingUrl) : null;
   const links = [];
+  // Booking leads; Chat with the team is the second way in.
   if (schema === 'offer' && safeHref(d.cta?.url)) links.push(h('a', { class: 'btn btn-primary', href: safeHref(d.cta.url) }, d.cta.label || l.checkRates));
-  else if (chat) links.push(h('a', { class: 'btn btn-primary', href: chat }, l.chat));
+  if (book) links.push(h('a', { class: 'btn btn-primary', href: book }, l.book));
+  if (chat) links.push(h('a', { class: links.length ? 'text-action' : 'btn btn-primary', href: chat }, l.chat));
   if (schema === 'restaurant' && safeHref(d.menuUrl)) links.push(h('a', { class: 'text-action', href: safeHref(d.menuUrl) }, l.menus));
-  if (schema !== 'offer' && safeHref(d.bookingUrl) && d.bookingUrl !== window.location.href) links.push(h('a', { class: 'text-action', href: safeHref(d.bookingUrl) }, l.book));
   return h('div', { class: 'actions' }, links);
 }
 

@@ -134,6 +134,13 @@ export function duration(minutes, l) {
   return m ? `${m} ${l.unitMinutes}` : '';
 }
 
+/** "From $139 per person": a record price in the page language, or "" when it has none. */
+export function money(price, l) {
+  if (!price?.amount || !/^[A-Z]{3}$/.test(price.currency || '')) return '';
+  const n = new Intl.NumberFormat(document.documentElement.lang || 'en', { style: 'currency', currency: price.currency, maximumFractionDigits: 0 }).format(price.amount);
+  return `${l.from} ${n} ${price.unit ? (l[price.unit] || price.unit) : ''}`.trim();
+}
+
 // The migrated schedules spell out weekdays in English ("All year round, Monday, Tuesday, …").
 const WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
