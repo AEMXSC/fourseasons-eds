@@ -7,6 +7,7 @@
  *   category | only experiences of this category (wellness, dining, adventure…)
  *   items    | record links, instead of source
  *   limit    | show at most this many (e.g. 6 rooms on a property page)
+ *   link     | a link after the cards (e.g. "View all rooms" to the accommodations page)
  * A list renders as a heading, the intro and photo cards. With source "properties", each property
  * is a split chapter (photo beside its name, place and summary), alternating sides, linked to its
  * page. The last chapter on a page is "dawn": the night page ends on a Bone ground.
@@ -46,6 +47,8 @@ export default async function decorate(block) {
   const title = text(cfg.title);
   const limit = Number.parseInt(text(cfg.limit), 10) || 0;
   const intro = text(cfg.text);
+  const more = cfg.link?.querySelector('a');
+  const moreHref = safeHref(more?.getAttribute('href'));
   const chapters = [...document.querySelectorAll('main .chapter')];
   if (chapters.length > 1 && chapters.at(-1) === block) block.classList.add('dawn');
   block.replaceChildren();
@@ -79,6 +82,7 @@ export default async function decorate(block) {
       h('div', { class: 'chapter-head', 'data-anim': true },
         h('h2', { class: 'chapter-title', id: `${id}-h` }, title || l[source] || source),
         intro ? h('p', { class: 'chapter-text' }, intro) : null),
-      await cardList(paths, l)));
+      await cardList(paths, l),
+      moreHref ? h('p', { class: 'chapter-more' }, h('a', { class: 'text-action', href: moreHref }, more.textContent.trim())) : null));
   });
 }

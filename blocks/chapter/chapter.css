@@ -147,6 +147,10 @@ main .chapter.dawn .card:has(a:focus-visible) {
   outline-color: var(--color-basalt);
 }
 
+main .chapter .chapter-more {
+  margin: var(--spacing-lg) 0 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   main .chapter .split-media img {
     transition: none;

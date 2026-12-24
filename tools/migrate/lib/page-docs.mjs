@@ -29,9 +29,14 @@ const metadata = (rows) => block('metadata', rows.filter(([, v]) => v).map(([k, 
  * is always its own section: its section style (Lava rock, Sunrise keyline) must not reach the
  * blocks before it.
  */
+/** The link from a hotel's six rooms to all of them (its accommodations page). */
+export const ROOMS_LINK = 'View all rooms';
+export const accommodationsPath = (slug) => `/${slug}/accommodations/`;
+
 const BODY = {
-  property: () => [
-    block('chapter', [['source', 'rooms'], ['limit', '6']]),
+  property: (d = {}) => [
+    block('chapter', [['source', 'rooms'], ['limit', '6'],
+      ...(d.slug ? [['link', link(accommodationsPath(d.slug), ROOMS_LINK)]] : [])]),
     ['experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),
     block('booking'),
   ],
@@ -54,7 +59,7 @@ export function recordPage({ schema, recordPath, record, image }) {
   const title = d[TITLE[schema] || 'title'];
   return doc([
     film({ image, alt: d.image?.alt, title, lede: d[LEDE[schema]] }),
-    ...BODY[schema](),
+    ...BODY[schema](d),
     metadata([
       ['Title', m.seoTitle || title],
       ['Description', m.seoDescription || d.summary || d.body || d.messaging],

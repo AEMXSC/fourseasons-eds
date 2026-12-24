@@ -6,6 +6,8 @@
 //   site     read-modify-write of what authors own: property records (+rooms, hotelCode,
 //            heroVideo), property pages (+ a rooms chapter), records-index, placeholders;
 //            plus /preview/room
+//   accommodations  one page per hotel at /<slug>/accommodations/ (all its rooms; new paths only)
+//            and a "View all rooms" link on the hotel page's rooms chapter (added once)
 //   activate preview and publish everything written; --preview-only previews it (for a branch
 //            preview before the code that shows it is on main)
 //   node tools/migrate/rooms-import.mjs [--steps media,records,pages,site,activate] [--only /rooms/maui] [--force] [--preview-only] [--dry]
@@ -15,7 +17,9 @@ import { convertHtmlToJson, convertJsonToHtml } from '@adobe/da-sc-sdk';
 import {
   ORG, SITE, readSource, writeSource, activate, pool,
 } from './lib/aem.mjs';
-import { recordPage, previewPage, sheet } from './lib/page-docs.mjs';
+import {
+  recordPage, previewPage, listingPage, sheet, ROOMS_LINK, accommodationsPath,
+} from './lib/page-docs.mjs';
 import SITE_COPY from './site-copy.mjs';
 
 const OUT = 'tools/migrate/out';
@@ -180,6 +184,38 @@ async function stepSite() {
   console.log(`site: ${props.length} properties, ${add.length} index rows, ${newRows.length} labels (${newRows.map((r) => r.Key).join(', ')})`);
 }
 
+// ---------- accommodations: every room of a hotel, linked from its six ----------
+const ROOMS_ROW = /(<div class="chapter">\s*<div>\s*<div>source<\/div>\s*<div>rooms<\/div>\s*<\/div>)/;
+
+async function stepAccommodations() {
+  const props = Object.entries(links).filter(([p, l]) => inScope(p) || l.rooms.some(inScope)).map(([p]) => p);
+  for (const propPath of props) {
+    const prop = JSON.parse(await readSource(`${propPath}.json`)).data;
+    const slug = prop.slug || propPath.split('/').pop();
+    const page = accommodationsPath(slug);
+    const home = await readSource(`/${slug}/index.html`);
+    if (!(await exists(`${page}index.html`))) {
+      // The hotel page's own film picture, so the LCP image is one the CDN already holds.
+      const image = home?.match(/<img src="([^"]+)"/)?.[1] || null;
+      await put(`${page}index.html`, listingPage({
+        title: SITE_COPY.labels.rooms, image, alt: prop.image?.alt || '', seoTitle: `${SITE_COPY.labels.rooms} | ${prop.name}`,
+        chapters: [{ title: prop.name, record: propPath, source: 'rooms' }],
+      }), 'text/html', page);
+    }
+    const m = home?.match(ROOMS_ROW);
+    if (!m) { fail(`/${slug}/`, 'accommodations link', 'no rooms chapter'); continue; }
+    const rest = home.slice(m.index + m[0].length);
+    const chapterEnd = rest.search(/<div class="chapter">|<\/main>/);
+    if (/<div>\s*link\s*<\/div>/.test(rest.slice(0, chapterEnd))) continue;
+    const row = `<div><div>link</div><div><a href="${page}">${ROOMS_LINK}</a></div></div>`;
+    // After the limit row when there is one, else right after the source row.
+    const limit = rest.match(/^\s*<div>\s*<div>limit<\/div>\s*<div>\d+<\/div>\s*<\/div>/);
+    const at = m.index + m[0].length + (limit ? limit[0].length : 0);
+    await put(`/${slug}/index.html`, home.slice(0, at) + row + home.slice(at), 'text/html', `/${slug}/`);
+  }
+  console.log(`accommodations: ${props.length} hotels`);
+}
+
 // ---------- activate ----------
 async function stepActivate() {
   for (const action of previewOnly ? ['preview'] : ['preview', 'live']) {
@@ -191,7 +227,7 @@ async function stepActivate() {
 }
 
 const STEPS = {
-  media: stepMedia, records: stepRecords, pages: stepPages, site: stepSite, activate: stepActivate,
+  media: stepMedia, records: stepRecords, pages: stepPages, site: stepSite, accommodations: stepAccommodations, activate: stepActivate,
 };
 for (const s of steps) {
   if (s === 'activate' && dry) continue;
