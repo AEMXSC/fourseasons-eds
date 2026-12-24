@@ -427,7 +427,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = window.location.pathname.startsWith('/fr/') ? 'fr' : 'en';
   decorateTemplateAndTheme();
   if (FEATURES.themeSheet) loadThemeSpreadSheetConfig();
   if (getMetadata('breadcrumbs').toLowerCase() === 'true') {
@@ -487,6 +487,8 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+  // Design C: arrival motion, JSON-LD from the page record, EW Live Preview when framed.
+  import('./design-c.js').then(({ default: start }) => start());
 }
 
 /**

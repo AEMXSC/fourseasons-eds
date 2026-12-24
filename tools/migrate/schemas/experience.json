@@ -1,0 +1,194 @@
+{
+  "title": "Guest experience",
+  "type": "object",
+  "required": [
+    "metadata",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "title": "Metadata",
+      "$ref": "https://headless.adobe.net/schemas/shared/metadata/versions/1.0.0"
+    },
+    "data": {
+      "title": "Data",
+      "type": "object",
+      "required": [
+        "title",
+        "category",
+        "property",
+        "owner",
+        "reviewDate"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "title": "Title",
+          "x-translatable": true
+        },
+        "category": {
+          "type": "string",
+          "title": "Category",
+          "enum": [
+            "wellness",
+            "dining",
+            "adventure",
+            "family",
+            "culture",
+            "leisure"
+          ]
+        },
+        "subcategory": {
+          "type": "string",
+          "title": "Subcategory",
+          "x-translatable": true
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "title": "Duration (minutes)",
+          "minimum": 15
+        },
+        "schedule": {
+          "type": "string",
+          "title": "Schedule",
+          "x-translatable": true
+        },
+        "summary": {
+          "type": "string",
+          "title": "Summary",
+          "x-semantic-type": "long-text",
+          "x-translatable": true
+        },
+        "price": {
+          "type": "object",
+          "title": "Price from",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "title": "Amount",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "title": "Currency"
+            },
+            "unit": {
+              "type": "string",
+              "title": "Unit",
+              "enum": [
+                "per person",
+                "per group",
+                "per item"
+              ]
+            }
+          }
+        },
+        "whatToBring": {
+          "type": "array",
+          "title": "What to bring",
+          "items": {
+            "type": "string",
+            "title": "Item"
+          },
+          "x-translatable": true
+        },
+        "included": {
+          "type": "array",
+          "title": "What's included",
+          "items": {
+            "type": "string",
+            "title": "Item"
+          },
+          "x-translatable": true
+        },
+        "cancellationPolicy": {
+          "type": "string",
+          "title": "Cancellation policy",
+          "x-semantic-type": "long-text",
+          "x-translatable": true
+        },
+        "property": {
+          "type": "string",
+          "title": "Property",
+          "x-reference": {
+            "schemas": [
+              "property"
+            ]
+          }
+        },
+        "image": {
+          "$ref": "https://headless.adobe.net/schemas/shared/image/versions/1.1.0",
+          "title": "Image"
+        },
+        "bookingUrl": {
+          "type": "string",
+          "title": "Booking URL",
+          "format": "uri"
+        },
+        "owner": {
+          "type": "string",
+          "title": "Owner"
+        },
+        "reviewDate": {
+          "type": "string",
+          "title": "Review date",
+          "format": "date"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "recordMetadata": {
+      "type": "object",
+      "title": "Metadata",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "title": "Locale",
+          "enum": [
+            "en",
+            "fr"
+          ]
+        },
+        "seoTitle": {
+          "type": "string",
+          "title": "SEO title",
+          "x-translatable": true
+        },
+        "seoDescription": {
+          "type": "string",
+          "title": "SEO description",
+          "x-translatable": true
+        },
+        "tags": {
+          "type": "array",
+          "title": "Tags",
+          "items": {
+            "type": "string",
+            "title": "Tag"
+          }
+        },
+        "sourceUrl": {
+          "type": "string",
+          "title": "Source page",
+          "format": "uri",
+          "x-internal": true
+        },
+        "imageSourceUrl": {
+          "type": "string",
+          "title": "Image source",
+          "format": "uri",
+          "x-internal": true
+        },
+        "migratedAt": {
+          "type": "string",
+          "title": "Migrated at",
+          "format": "date-time",
+          "x-internal": true
+        }
+      }
+    }
+  },
+  "x-metadata": "recordMetadata"
+}

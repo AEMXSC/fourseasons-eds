@@ -1,0 +1,173 @@
+{
+  "title": "Hotel offer",
+  "type": "object",
+  "required": [
+    "metadata",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "title": "Metadata",
+      "$ref": "https://headless.adobe.net/schemas/shared/metadata/versions/1.0.0"
+    },
+    "data": {
+      "title": "Data",
+      "type": "object",
+      "required": [
+        "headline"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "title": "Headline",
+          "x-translatable": true
+        },
+        "body": {
+          "type": "string",
+          "title": "Body",
+          "x-semantic-type": "long-text",
+          "x-translatable": true
+        },
+        "layout": {
+          "type": "string",
+          "title": "Layout",
+          "enum": [
+            "featured",
+            "card"
+          ]
+        },
+        "validity": {
+          "type": "string",
+          "title": "Valid",
+          "x-translatable": true
+        },
+        "ends": {
+          "type": "string",
+          "title": "Offer ends",
+          "format": "date"
+        },
+        "minimumStay": {
+          "type": "integer",
+          "title": "Minimum stay (nights)",
+          "minimum": 1
+        },
+        "included": {
+          "type": "array",
+          "title": "Included",
+          "items": {
+            "type": "string",
+            "title": "Inclusion"
+          },
+          "x-translatable": true
+        },
+        "property": {
+          "type": "string",
+          "title": "Property",
+          "x-reference": {
+            "schemas": [
+              "property"
+            ]
+          }
+        },
+        "image": {
+          "$ref": "https://headless.adobe.net/schemas/shared/image/versions/1.1.0",
+          "title": "Image"
+        },
+        "cta": {
+          "type": "object",
+          "title": "Button",
+          "properties": {
+            "label": {
+              "type": "string",
+              "title": "Label",
+              "x-translatable": true
+            },
+            "url": {
+              "type": "string",
+              "title": "URL",
+              "format": "uri"
+            }
+          }
+        },
+        "experiences": {
+          "type": "array",
+          "title": "Experiences",
+          "items": {
+            "type": "string",
+            "title": "Experience",
+            "x-reference": {
+              "schemas": [
+                "experience"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "recordMetadata": {
+      "type": "object",
+      "title": "Metadata",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "title": "Locale",
+          "enum": [
+            "en",
+            "fr"
+          ]
+        },
+        "seoTitle": {
+          "type": "string",
+          "title": "SEO title",
+          "x-translatable": true
+        },
+        "seoDescription": {
+          "type": "string",
+          "title": "SEO description",
+          "x-translatable": true
+        },
+        "tags": {
+          "type": "array",
+          "title": "Tags",
+          "items": {
+            "type": "string",
+            "title": "Tag"
+          }
+        },
+        "owner": {
+          "type": "string",
+          "title": "Owner",
+          "x-internal": true
+        },
+        "reviewDate": {
+          "type": "string",
+          "title": "Review date",
+          "format": "date",
+          "x-internal": true
+        },
+        "sourceUrl": {
+          "type": "string",
+          "title": "Source page",
+          "format": "uri",
+          "x-internal": true
+        },
+        "imageSourceUrl": {
+          "type": "string",
+          "title": "Image source",
+          "format": "uri",
+          "x-internal": true
+        },
+        "migratedAt": {
+          "type": "string",
+          "title": "Migrated at",
+          "format": "date-time",
+          "x-internal": true
+        }
+      }
+    }
+  },
+  "x-metadata": "recordMetadata"
+}

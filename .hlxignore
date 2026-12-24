@@ -8,3 +8,6 @@ test/
 workers/
 _*
 tests/
+
+# migration tooling: never served
+tools/migrate/

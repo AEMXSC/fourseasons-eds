@@ -1,0 +1,69 @@
+/* Booking (Design C): Lava rock panel, Sunrise keyline on top, no motion. */
+main .section.booking-container {
+  background: var(--color-lava-rock);
+  border-top: 1px solid var(--color-sunrise);
+}
+
+main .booking {
+  padding: var(--spacing-xl) 0;
+}
+
+main .booking:empty {
+  display: none;
+}
+
+main .booking .booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-lg);
+  align-items: end;
+}
+
+main .booking .title-lg {
+  margin: 0;
+}
+
+main .booking .caption {
+  margin-top: var(--spacing-sm);
+}
+
+main .booking .book-text {
+  margin-top: var(--spacing-md);
+  max-width: 52ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+main .booking .book-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+}
+
+main .booking .booking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+main .booking .booking-list li::before {
+  content: "— ";
+  color: var(--color-sunrise);
+}
+
+@media (width >= 600px) {
+  main .booking {
+    padding: var(--spacing-2xl) 0;
+  }
+}
+
+@media (width >= 900px) {
+  main .booking .booking-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}

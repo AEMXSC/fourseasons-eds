@@ -1,0 +1,85 @@
+/* Film (Design C hero): full-bleed record image under a scrim, keyline-framed title. */
+main .section.film-container,
+main .section.film-container .film-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .film {
+  position: relative;
+  min-height: 88svh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+main .film .film-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+}
+
+main .film .film-media picture,
+main .film .film-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main .film .film-media img {
+  transform: translate3d(0, calc(var(--parallax-progress) * var(--parallax-translate) * 1%), 0);
+  will-change: transform;
+}
+
+main .film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(18 17 16 / 30%) 0%, rgb(18 17 16 / 50%) 40%, rgb(18 17 16 / 88%) 72%, rgb(18 17 16 / 95%) 100%);
+  opacity: calc(0.9 + var(--scrim, 0) * 0.1);
+}
+
+main .film .film-body {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing-2xl) 20px calc(var(--spacing-xl) * 2);
+}
+
+main .film .film-crumbs {
+  margin-bottom: var(--spacing-lg);
+}
+
+main .film .hero-title {
+  margin: 0;
+  font: 300 clamp(3.25rem, 7vw + 1rem, var(--heading-xxl)) / var(--line-height-heading) var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+main .film .place {
+  margin: var(--spacing-md) 0 0;
+  max-width: 40ch;
+  font-size: var(--body);
+}
+
+main .film .hero-actions:not(:empty) {
+  margin-top: var(--spacing-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .film .film-media img {
+    transform: none;
+  }
+}
+
+@media (width >= 600px) {
+  main .film .film-body {
+    padding-inline: var(--spacing-xl);
+  }
+}

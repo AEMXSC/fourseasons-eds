@@ -1,0 +1,109 @@
+/* Chapter (Design C): full-bleed image under a scrim, keyline title, rows over the image. */
+main .section.chapter-container,
+main .section.chapter-container .chapter-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .chapter .chapter-item {
+  position: relative;
+  min-height: 80svh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+main .chapter .film-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+}
+
+main .chapter .film-media picture,
+main .chapter .film-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main .chapter .chapter-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(18 17 16 / 20%) 0%, rgb(18 17 16 / 50%) 35%, rgb(18 17 16 / 90%) 70%, rgb(18 17 16 / 95%) 100%);
+}
+
+main .chapter .chapter-body {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing-2xl) 20px var(--spacing-xl);
+}
+
+main .chapter .chapter-title {
+  margin: 0;
+  font: 300 clamp(2.5rem, 4vw + 1rem, var(--heading-xl)) / 1 var(--font-display);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+main .chapter .label {
+  color: var(--color-bone);
+}
+
+main .chapter .chapter-link {
+  color: var(--color-bone);
+  text-decoration: none;
+}
+
+main .chapter .chapter-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+main .chapter .chapter-item:hover .chapter-title {
+  color: var(--color-sunrise);
+}
+
+main .chapter .chapter-item:has(.chapter-link:focus-visible) {
+  outline: 1px solid var(--color-sunrise);
+  outline-offset: -8px;
+}
+
+main .chapter .chapter-link:focus-visible {
+  outline: none;
+}
+
+main .chapter .chapter-text {
+  margin-top: var(--spacing-lg);
+  max-width: 46ch;
+  font-size: var(--body);
+}
+
+main .chapter .rows {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--spacing-lg);
+  max-width: 40rem;
+}
+
+main .chapter .row {
+  border-color: color-mix(in srgb, var(--color-sunrise) 60%, transparent);
+}
+
+main .chapter .row-meta {
+  color: var(--color-bone);
+}
+
+@media (width >= 600px) {
+  main .chapter .chapter-body {
+    padding-inline: var(--spacing-xl);
+  }
+}

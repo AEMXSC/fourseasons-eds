@@ -1,0 +1,139 @@
+{
+  "title": "Campaign",
+  "type": "object",
+  "required": [
+    "metadata",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "title": "Metadata",
+      "$ref": "https://headless.adobe.net/schemas/shared/metadata/versions/1.0.0"
+    },
+    "data": {
+      "title": "Data",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "x-translatable": true
+        },
+        "messaging": {
+          "type": "string",
+          "title": "Messaging",
+          "x-semantic-type": "long-text",
+          "x-translatable": true
+        },
+        "properties": {
+          "type": "array",
+          "title": "Participating properties",
+          "items": {
+            "type": "string",
+            "title": "Property",
+            "x-reference": {
+              "schemas": [
+                "property"
+              ]
+            }
+          }
+        },
+        "featuredOffers": {
+          "type": "array",
+          "title": "Featured offers",
+          "items": {
+            "type": "string",
+            "title": "Offer",
+            "x-reference": {
+              "schemas": [
+                "offer"
+              ]
+            }
+          }
+        },
+        "starts": {
+          "type": "string",
+          "title": "Starts",
+          "format": "date"
+        },
+        "ends": {
+          "type": "string",
+          "title": "Ends",
+          "format": "date"
+        },
+        "image": {
+          "$ref": "https://headless.adobe.net/schemas/shared/image/versions/1.1.0",
+          "title": "Image"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "recordMetadata": {
+      "type": "object",
+      "title": "Metadata",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "title": "Locale",
+          "enum": [
+            "en",
+            "fr"
+          ]
+        },
+        "seoTitle": {
+          "type": "string",
+          "title": "SEO title",
+          "x-translatable": true
+        },
+        "seoDescription": {
+          "type": "string",
+          "title": "SEO description",
+          "x-translatable": true
+        },
+        "tags": {
+          "type": "array",
+          "title": "Tags",
+          "items": {
+            "type": "string",
+            "title": "Tag"
+          }
+        },
+        "owner": {
+          "type": "string",
+          "title": "Owner",
+          "x-internal": true
+        },
+        "reviewDate": {
+          "type": "string",
+          "title": "Review date",
+          "format": "date",
+          "x-internal": true
+        },
+        "sourceUrl": {
+          "type": "string",
+          "title": "Source page",
+          "format": "uri",
+          "x-internal": true
+        },
+        "imageSourceUrl": {
+          "type": "string",
+          "title": "Image source",
+          "format": "uri",
+          "x-internal": true
+        },
+        "migratedAt": {
+          "type": "string",
+          "title": "Migrated at",
+          "format": "date-time",
+          "x-internal": true
+        }
+      }
+    }
+  },
+  "x-metadata": "recordMetadata"
+}

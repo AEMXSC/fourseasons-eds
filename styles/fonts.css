@@ -1,36 +1,48 @@
-/* stylelint-disable max-line-length */
-@font-face { /* @boilerplate */
-  font-family: roboto-condensed; /* @boilerplate */
-  font-style: normal; /* @boilerplate */
-  font-weight: 700; /* @boilerplate */
-  font-display: swap; /* @boilerplate */
-  src: url('../fonts/roboto-condensed-bold.woff2') format('woff2'); /* @boilerplate */
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; /* @boilerplate */
+/* Four Seasons brand faces (licensed to the customer; accepted for this demo). */
+@font-face {
+  font-family: "Saol Display";
+  src: url("../fonts/SaolDisplay-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
 }
 
-@font-face { /* @boilerplate */
-  font-family: roboto; /* @boilerplate */
-  font-style: normal; /* @boilerplate */
-  font-weight: 700; /* @boilerplate */
-  font-display: swap; /* @boilerplate */
-  src: url('../fonts/roboto-bold.woff2') format('woff2'); /* @boilerplate */
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; /* @boilerplate */
+@font-face {
+  font-family: "Saol Display";
+  src: url("../fonts/SaolDisplay-300i.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
 }
 
-@font-face { /* @boilerplate */
-  font-family: roboto; /* @boilerplate */
-  font-style: normal; /* @boilerplate */
-  font-weight: 500; /* @boilerplate */
-  font-display: swap; /* @boilerplate */
-  src: url('../fonts/roboto-medium.woff2') format('woff2'); /* @boilerplate */
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; /* @boilerplate */
+@font-face {
+  font-family: "Monotype Garamond";
+  src: url("../fonts/MonotypeGaramond-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-@font-face { /* @boilerplate */
-  font-family: roboto; /* @boilerplate */
-  font-style: normal; /* @boilerplate */
-  font-weight: 400; /* @boilerplate */
-  font-display: swap; /* @boilerplate */
-  src: url('../fonts/roboto-regular.woff2') format('woff2'); /* @boilerplate */
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; /* @boilerplate */
+@font-face {
+  font-family: "Monotype Garamond";
+  src: url("../fonts/MonotypeGaramond-400i.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neue Helvetica";
+  src: url("../fonts/NeueHelvetica-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neue Helvetica";
+  src: url("../fonts/NeueHelvetica-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }

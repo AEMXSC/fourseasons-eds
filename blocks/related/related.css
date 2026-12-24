@@ -1,0 +1,14 @@
+/* Related (Design C): keyline rows under a display heading. */
+main .related {
+  padding: var(--spacing-xl) 0;
+}
+
+main .related .title-lg {
+  margin: 0 0 var(--spacing-lg);
+}
+
+@media (width >= 600px) {
+  main .related {
+    padding: var(--spacing-2xl) 0;
+  }
+}
