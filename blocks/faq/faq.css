@@ -25,13 +25,14 @@ main .faq .faq-items {
 }
 
 main .faq .faq-item {
+  interpolate-size: allow-keywords;
   border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
 }
 
 main .faq .faq-item summary {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   gap: var(--spacing-lg);
   padding: var(--spacing-lg) 0;
   font: 300 clamp(1.375rem, 1vw + 1rem, var(--heading-md)) / 1.25 var(--font-display);
@@ -43,16 +44,39 @@ main .faq .faq-item summary::-webkit-details-marker {
   display: none;
 }
 
-/* the open/closed sign: plain UI type, not an ornament */
+/* the open/closed sign: two 1px Sunrise lines, centred on the question's first line; the upright
+   folds away when the answer opens, so plus and minus are the same width */
 main .faq .faq-item summary::after {
-  content: "+" / "";
+  content: "";
   flex: none;
-  font: 400 24px / 1 var(--font-ui);
+  width: 15px;
+  height: 15px;
+  margin-top: calc((1.25em - 15px) / 2);
   color: var(--color-sunrise);
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 100% 1px no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / 1px 100% no-repeat;
+  transition: background-size 0.3s var(--ease-out-cubic);
 }
 
 main .faq .faq-item[open] summary::after {
-  content: "\2013" / "";
+  background-size: 100% 1px, 1px 0;
+}
+
+/* the answer opens in place: height and a fade, where the browser can animate a details element */
+main .faq .faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 0.4s var(--ease-out-cubic),
+    opacity 0.4s var(--ease-out-cubic),
+    content-visibility 0.4s allow-discrete;
+}
+
+main .faq .faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
 }
 
 /* hover: a hairline under the question only, never under the sign */
@@ -117,7 +141,9 @@ main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main .faq .faq-q {
+  main .faq .faq-q,
+  main .faq .faq-item summary::after,
+  main .faq .faq-item::details-content {
     transition: none;
   }
 }

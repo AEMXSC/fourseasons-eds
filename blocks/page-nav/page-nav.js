@@ -12,13 +12,17 @@ import { h } from '../../scripts/ui.js';
 
 const SECTIONS = ['rooms', 'experiences', 'restaurants', 'offers'];
 
-// Marks the last section whose top has passed under the bar, and keeps its link in view.
+// Marks the last section whose top has passed the reading line (40% down the viewport, never above
+// the bar), and keeps its link in view. At the foot of the page the last section in view is marked:
+// a short last section (the FAQ) never scrolls up to the line.
 function track(nav, list) {
   let ticking = false;
   let current = null;
   const update = () => {
     ticking = false;
-    const line = nav.getBoundingClientRect().bottom + 32;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const line = atEnd ? window.innerHeight
+      : Math.max(nav.getBoundingClientRect().bottom + 32, window.innerHeight * 0.4);
     const links = [...list.querySelectorAll('a')];
     const next = links.filter((a) => {
       const target = document.getElementById(a.hash.slice(1));
