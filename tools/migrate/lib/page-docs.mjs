@@ -40,6 +40,7 @@ const BODY = {
     block('chapter', [['source', 'rooms'], ['limit', '6'],
       ...(d.slug ? [['link', link(accommodationsPath(d.slug), ROOMS_LINK)]] : [])]),
     ['experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),
+    block('faq', [['source', 'weddingFaq']]),
     block('booking'),
   ],
   experience: () => [block('facts') + block('related'), block('booking')],

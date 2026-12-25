@@ -70,9 +70,19 @@ async function jsonLd() {
     campaign: () => ({ '@type': 'ItemList', name: d.name, description: d.messaging, url }),
   }[rec.metadata?.schemaName];
   if (!graph) return;
+  // FAQPage for the questions the page shows: a restaurant's FAQ, a hotel page's weddings FAQ.
+  const shown = rec.metadata?.schemaName === 'restaurant' ? d.faq : document.querySelector('main .faq') && d.weddingFaq;
+  const questions = (shown || []).filter((q) => q?.question && q?.answer);
+  const faq = questions.length ? {
+    '@type': 'FAQPage',
+    url,
+    mainEntity: questions.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
+  } : null;
   const script = document.createElement('script');
   script.type = 'application/ld+json';
-  script.textContent = JSON.stringify(clean({ '@context': 'https://schema.org', ...graph() }));
+  script.textContent = JSON.stringify(clean(faq
+    ? { '@context': 'https://schema.org', '@graph': [graph(), faq] }
+    : { '@context': 'https://schema.org', ...graph() }));
   document.head.append(script);
 }
 

@@ -70,6 +70,7 @@ function extras(schema, d, l) {
   if (schema === 'restaurant') {
     return [
       ...titled(d, 'awards', l),
+      d.faq?.length ? h('h2', { class: 'label' }, l.faq) : null,
       d.faq?.length ? h('dl', { class: 'faq' }, d.faq.map((q, i) => [
         markField(h('dt', {}, q.question), `faq/${i}/question`), markField(h('dd', {}, q.answer), `faq/${i}/answer`)])) : null,
     ];

@@ -127,5 +127,8 @@ export default {
     kindSuite: 'Suites',
     kindVilla: 'Villas',
     kindBungalow: 'Bungalows',
+    // FAQ: the heading fourseasons.com gives its accordions; on a hotel page, its weddings FAQ.
+    faq: 'FAQ',
+    weddingFaq: 'Wedding FAQ',
   },
 };

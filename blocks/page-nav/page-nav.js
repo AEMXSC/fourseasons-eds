@@ -2,7 +2,8 @@
  * Page nav (Design C): the hotel's own sections, sticky under the header, so a guest can reach
  * rooms, experiences, dining or offers from anywhere on a long hotel page. The links come from the
  * page record: a section is listed only when the record has entries for it, and each points at its
- * chapter's id. Labels are the placeholders the chapters use. The section in view is marked.
+ * chapter's id (the FAQ block's is faq). Labels are the placeholders the chapters use. The section
+ * in view is marked.
  */
 import {
   pageRecordPath, getRecord, watch, labels,
@@ -46,7 +47,8 @@ export default async function decorate(block) {
     const l = await labels();
     nav.setAttribute('aria-label', l.inThisHotel || d.name || '');
     const overview = document.querySelector('main .glance') ? [['overview', l.overview]] : [];
-    const items = [...overview, ...SECTIONS.filter((s) => d[s]?.length).map((s) => [s, l[s]])];
+    const faq = document.querySelector('main .faq') && d.weddingFaq?.length ? [['faq', l.weddingFaq]] : [];
+    const items = [...overview, ...SECTIONS.filter((s) => d[s]?.length).map((s) => [s, l[s]]), ...faq];
     list.replaceChildren(...items.filter(([, label]) => label)
       .map(([id, label]) => h('li', {}, h('a', { href: `#${id}` }, label))));
   });

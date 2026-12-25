@@ -55,6 +55,13 @@ const labelled = (title) => ({
   items: { type: 'object', title: 'Row', properties: { label: text('Label', { 'x-translatable': true }), value: text('Value', { 'x-translatable': true }) } },
 });
 
+/** Questions and answers, as fourseasons.com shows them (an accordion headed FAQ). */
+const faq = (title) => ({
+  type: 'array',
+  title,
+  items: { type: 'object', title: 'Question', properties: { question: text('Question', { 'x-translatable': true }), answer: longText('Answer') } },
+});
+
 export const schemas = {
   property: doc('Hotel property', {
     required: ['name', 'region'],
@@ -74,6 +81,7 @@ export const schemas = {
       restaurants: refs('Restaurants', 'Restaurant', 'restaurant'),
       offers: refs('Offers', 'Offer', 'offer'),
       spa: { type: 'object', title: 'Spa', properties: { summary: longText('Summary'), url: url('URL') } },
+      weddingFaq: faq('Wedding FAQ'),
       rooms: refs('Rooms and suites', 'Room', 'room'),
       hotelCode: text('Hotel code (reservations)'),
       bookingUrl: url('Booking URL'),
@@ -118,11 +126,7 @@ export const schemas = {
       dressCode: text('Dress code', { 'x-translatable': true }),
       awards: list('Awards', 'Award', { 'x-translatable': true }),
       highlights: list('Highlights', 'Highlight', { 'x-translatable': true }),
-      faq: {
-        type: 'array',
-        title: 'FAQ',
-        items: { type: 'object', title: 'Question', properties: { question: text('Question', { 'x-translatable': true }), answer: longText('Answer') } },
-      },
+      faq: faq('FAQ'),
       menuUrl: url('Menu URL'),
       property: ref('Property', 'property'),
       image: image(),

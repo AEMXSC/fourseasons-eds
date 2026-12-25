@@ -1,0 +1,117 @@
+/* FAQ (Design C): ruled rows on Basalt; a question opens its answer in place. */
+main .section.faq-container,
+main .section.faq-container .faq-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .faq .faq-list {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--spacing-2xl) + var(--spacing-lg)) 20px var(--spacing-2xl);
+}
+
+main .faq .faq-title {
+  margin: 0 0 var(--spacing-xl);
+  font: 300 clamp(2.5rem, 4vw + 1rem, var(--heading-xl)) / 1 var(--font-display);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+main .faq .faq-items {
+  max-width: 64rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+}
+
+main .faq .faq-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+}
+
+main .faq .faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) 0;
+  font: 300 clamp(1.375rem, 1vw + 1rem, var(--heading-md)) / 1.25 var(--font-display);
+  list-style: none;
+  cursor: pointer;
+}
+
+main .faq .faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* the open/closed sign: plain UI type, not an ornament */
+main .faq .faq-item summary::after {
+  content: "+";
+  flex: none;
+  font: 400 24px / 1 var(--font-ui);
+  color: var(--color-sunrise);
+}
+
+main .faq .faq-item[open] summary::after {
+  content: "\2013";
+}
+
+main .faq .faq-item summary:hover {
+  color: var(--color-sunrise);
+}
+
+main .faq .faq-item summary:focus-visible {
+  outline: 1px solid var(--color-sunrise);
+  outline-offset: 4px;
+}
+
+main .faq .faq-answer {
+  max-width: 62ch;
+  margin: calc(var(--spacing-sm) * -1) 0 0;
+  padding-bottom: var(--spacing-lg);
+  font-size: var(--body);
+  color: color-mix(in srgb, var(--color-bone) 86%, var(--color-basalt));
+  text-wrap: pretty;
+}
+
+/* after a dawn chapter the page has turned to Bone: the questions stay on it */
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container {
+  --faq-rule: color-mix(in srgb, var(--color-basalt) 16%, transparent);
+  --faq-accent: color-mix(in srgb, var(--color-sunrise) 70%, var(--color-basalt));
+
+  background: var(--color-bone);
+  color: var(--color-basalt);
+}
+
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-list {
+  padding-top: var(--spacing-xl);
+}
+
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-items,
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-item {
+  border-color: var(--faq-rule);
+}
+
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-item summary::after {
+  color: var(--faq-accent);
+}
+
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-item summary:hover {
+  color: var(--color-basalt);
+  text-decoration: underline;
+  text-decoration-color: var(--faq-accent);
+  text-underline-offset: 0.18em;
+}
+
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-item summary:focus-visible {
+  outline-color: var(--color-basalt);
+}
+
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-answer {
+  color: color-mix(in srgb, var(--color-basalt) 80%, var(--color-bone));
+}
+
+@media (width >= 600px) {
+  main .faq .faq-list {
+    padding-inline: var(--spacing-xl);
+  }
+}

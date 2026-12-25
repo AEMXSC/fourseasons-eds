@@ -134,6 +134,27 @@
             }
           }
         },
+        "weddingFaq": {
+          "type": "array",
+          "title": "Wedding FAQ",
+          "items": {
+            "type": "object",
+            "title": "Question",
+            "properties": {
+              "question": {
+                "type": "string",
+                "title": "Question",
+                "x-translatable": true
+              },
+              "answer": {
+                "type": "string",
+                "title": "Answer",
+                "x-semantic-type": "long-text",
+                "x-translatable": true
+              }
+            }
+          }
+        },
         "rooms": {
           "type": "array",
           "title": "Rooms and suites",
