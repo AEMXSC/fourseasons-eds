@@ -87,9 +87,20 @@
 
 html {
   text-size-adjust: 100%;
-  scroll-padding-top: 88px;
+  scroll-padding-top: calc(var(--header-height) + var(--spacing-md));
   color-scheme: dark;
   accent-color: var(--color-sunrise);
+}
+
+/* a hotel page's sticky menu sits under the header: anchors land below both */
+html:has(main .page-nav) {
+  scroll-padding-top: calc(var(--header-height) + 72px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -425,6 +436,25 @@ a.button.primary:hover {
   color: var(--color-bone);
 }
 
+/* direct actions sit above the whole-card link */
+.card-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-lg);
+  margin-top: -6px;
+}
+
+.card-actions .text-action {
+  color: var(--color-sunrise);
+  text-decoration: none;
+}
+
+.card-actions .text-action:hover {
+  color: var(--color-bone);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-media img {
     transition: none;
@@ -455,6 +485,13 @@ a.button.primary:hover {
   }
 }
 
+@media print {
+  .pre {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (width >= 600px) {
   :root {
     --header-height: 73px;
@@ -466,5 +503,11 @@ a.button.primary:hover {
 
   .keyline {
     padding: var(--components-keyline-frame-padding);
+  }
+}
+
+@media (width >= 900px) {
+  :root {
+    --header-height: 81px;
   }
 }

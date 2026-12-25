@@ -1,0 +1,112 @@
+/* Glance (Design C): the hotel at a glance on a Lava rock band: counts, highlights, getting here. */
+main .section.glance-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-lava-rock);
+}
+
+main .section.glance-container .glance-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .glance .glance-plate {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing-2xl) 20px;
+}
+
+main .glance .glance-title {
+  margin: 0 0 var(--spacing-xl);
+  font: 300 clamp(2rem, 2vw + 1.25rem, var(--heading-lg)) / 1.05 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+main .glance .glance-grid {
+  display: grid;
+  gap: var(--spacing-xl);
+}
+
+main .glance .glance-counts,
+main .glance .glance-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* counts read as a sentence each: the number in Saol, the noun in Garamond */
+main .glance .glance-counts li {
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+}
+
+main .glance .glance-counts li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+}
+
+main .glance .glance-counts a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  color: var(--color-bone);
+  font: 400 var(--body) / 1.3 var(--font-text);
+  text-decoration: none;
+}
+
+main .glance .glance-counts a:hover {
+  color: var(--color-sunrise);
+}
+
+main .glance .glance-num {
+  min-width: 2.2ch;
+  font: 300 32px / 1 var(--font-display);
+}
+
+main .glance .label {
+  margin: 0 0 var(--spacing-md);
+}
+
+main .glance .glance-list li {
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+  font: 400 var(--body) / 1.45 var(--font-text);
+}
+
+main .glance .glance-address {
+  margin: 0;
+  max-width: 28ch;
+  font: 400 var(--body) / 1.5 var(--font-text);
+}
+
+main .glance .glance-phone {
+  margin: var(--spacing-sm) 0 0;
+  font: 400 var(--body) / 1.5 var(--font-text);
+}
+
+main .glance .glance-phone a {
+  color: var(--color-bone);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-sunrise) 70%, transparent);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.2em;
+}
+
+main .glance .text-action {
+  margin-top: var(--spacing-sm);
+}
+
+@media (width >= 600px) {
+  main .glance .glance-plate {
+    padding-inline: var(--spacing-xl);
+  }
+}
+
+@media (width >= 900px) {
+  main .glance .glance-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    gap: var(--spacing-2xl);
+    align-items: start;
+  }
+}

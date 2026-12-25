@@ -1,5 +1,5 @@
 /*
- * Chapter (Design C): a list chapter (keyline-ruled heading, intro, photo cards) or split property
+ * Chapter (Design C): a list chapter (heading, intro, photo cards) or split property
  * chapters (photo beside text, alternating). The last chapter on a page is dawn: a Bone ground.
  */
 main .section.chapter-container,
@@ -16,17 +16,13 @@ main .chapter .chapter-split {
   padding: var(--spacing-2xl) 20px;
 }
 
-main .chapter .chapter-head {
-  margin-bottom: var(--spacing-xl);
+/* no ornament above the heading: space alone opens a chapter */
+main .chapter .chapter-list {
+  padding-top: calc(var(--spacing-2xl) + var(--spacing-lg));
 }
 
-main .chapter .chapter-head::before {
-  content: "";
-  display: block;
-  width: 64px;
-  height: 1px;
-  margin-bottom: var(--spacing-lg);
-  background: var(--color-sunrise);
+main .chapter .chapter-head {
+  margin-bottom: var(--spacing-xl);
 }
 
 main .chapter .chapter-title {
@@ -121,10 +117,6 @@ main .chapter.dawn .card-title {
   font-size: 22px;
 }
 
-main .chapter.dawn .chapter-head::before {
-  background: var(--dawn-rule);
-}
-
 main .chapter.dawn .label,
 main .chapter.dawn .card-meta {
   color: var(--dawn-muted);
@@ -151,6 +143,45 @@ main .chapter .chapter-more {
   margin: var(--spacing-lg) 0 0;
 }
 
+/* room filters: quiet square chips, the pressed one lit Sunrise */
+main .chapter .chapter-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin: calc(var(--spacing-md) * -1) 0 var(--spacing-xl);
+}
+
+main .chapter .chapter-filter {
+  min-height: 44px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid color-mix(in srgb, var(--color-bone) 24%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-bone);
+  font: 700 11px / 1 var(--font-ui);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+main .chapter .chapter-filter:hover {
+  color: var(--color-sunrise);
+}
+
+main .chapter .chapter-filter[aria-pressed="true"] {
+  border-color: var(--color-sunrise);
+  color: var(--color-sunrise);
+}
+
+main .chapter .card[hidden] {
+  display: none;
+}
+
+main .chapter .chapter-filter:focus-visible {
+  outline: 1px solid var(--color-sunrise);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   main .chapter .split-media img {
     transition: none;
@@ -169,6 +200,48 @@ main .chapter .chapter-more {
 }
 
 @media (width >= 900px) {
+  /* dining: the heading holds the left column while the restaurants pass beside it */
+  main .chapter .chapter-list[data-source="restaurants"] {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--spacing-2xl);
+    align-items: start;
+  }
+
+  main .chapter .chapter-list[data-source="restaurants"] .chapter-head {
+    grid-row: span 2;
+    position: sticky;
+    top: calc(var(--header-height) + 80px);
+  }
+
+  main .chapter .chapter-list[data-source="restaurants"] .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main .chapter .chapter-list[data-source="restaurants"] .chapter-more {
+    grid-column: 2;
+  }
+
+  /* experiences: the first one leads, at twice the size */
+  main .chapter .chapter-list[data-source="experiences"] .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  main .chapter .chapter-list[data-source="experiences"] .card:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  main .chapter .chapter-list[data-source="experiences"] .card:first-child .card-media {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  main .chapter .chapter-list[data-source="experiences"] .card:first-child .card-title {
+    font-size: var(--heading-lg);
+  }
+
   main .chapter .chapter-split {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--spacing-2xl);

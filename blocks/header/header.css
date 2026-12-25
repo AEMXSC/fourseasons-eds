@@ -26,7 +26,7 @@ header .header .brand {
 
 header .header .brand img {
   display: block;
-  width: 78px;
+  width: 92px;
   height: auto;
 }
 
@@ -170,6 +170,10 @@ header .header .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
     padding: 0 var(--spacing-xl);
   }
 
+  header .header .brand img {
+    width: 104px;
+  }
+
   header .header .nav {
     padding-inline: var(--spacing-xl);
   }
@@ -183,10 +187,15 @@ header .header .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
 @media (width >= 900px) {
   header .header .header-row {
     gap: var(--spacing-xl);
+    min-height: 80px;
   }
 
   header .header .brand {
     margin-right: 0;
+  }
+
+  header .header .brand img {
+    width: 116px;
   }
 
   header .header .nav {
@@ -211,7 +220,7 @@ header .header .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
 
   header .header .nav-list > li > a,
   header .header .nav-disclosure {
-    min-height: 72px;
+    min-height: 80px;
   }
 
   header .header .nav-menu {

@@ -35,6 +35,8 @@ export const accommodationsPath = (slug) => `/${slug}/accommodations/`;
 
 const BODY = {
   property: (d = {}) => [
+    block('page-nav'),
+    block('glance'),
     block('chapter', [['source', 'rooms'], ['limit', '6'],
       ...(d.slug ? [['link', link(accommodationsPath(d.slug), ROOMS_LINK)]] : [])]),
     ['experiences', 'restaurants', 'offers'].map((source) => block('chapter', [['source', source]])).join(''),

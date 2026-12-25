@@ -1,0 +1,64 @@
+/* Page nav (Design C): the hotel's sections, sticky under the header. */
+main .section.page-nav-container {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 4;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--color-basalt) 94%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 12%, transparent);
+}
+
+main .section.page-nav-container .page-nav-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .page-nav .page-nav-list {
+  display: flex;
+  gap: var(--spacing-lg);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+main .page-nav .page-nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+main .page-nav li {
+  flex: none;
+}
+
+main .page-nav a {
+  display: block;
+  padding: 16px 0 15px;
+  border-bottom: 1px solid transparent;
+  color: var(--color-bone);
+  font: 400 13px / 1 var(--font-ui);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main .page-nav a:hover {
+  color: var(--color-sunrise);
+}
+
+/* the section in view: a Sunrise keyline under its name */
+main .page-nav a[aria-current] {
+  border-bottom-color: var(--color-sunrise);
+}
+
+@media (width >= 600px) {
+  main .page-nav .page-nav-list {
+    gap: var(--spacing-xl);
+    padding-inline: var(--spacing-xl);
+  }
+}

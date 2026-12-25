@@ -11,19 +11,25 @@ import {
 
 function arrival() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  const els = [...document.querySelectorAll('main [data-anim]')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
-  els.forEach((el) => el.classList.add('pre'));
+  const pending = new Set([...document.querySelectorAll('main [data-anim]')].filter((el) => el.getBoundingClientRect().top > window.innerHeight));
+  const reveal = (el) => { el.classList.add('in'); pending.delete(el); };
+  pending.forEach((el) => el.classList.add('pre'));
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -10% 0px' });
-  els.forEach((el) => io.observe(el));
+  pending.forEach((el) => io.observe(el));
   const film = document.querySelector('main .film');
-  if (!film) return;
   let ticking = false;
   const update = () => {
-    const p = Math.min(1, Math.max(0, window.scrollY / film.offsetHeight));
-    film.style.setProperty('--parallax-progress', p.toFixed(3));
-    film.style.setProperty('--scrim', p.toFixed(3));
+    // a jump (hotel menu, anchor link) passes elements the observer never saw: reveal all above the fold line
+    pending.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) { reveal(el); io.unobserve(el); }
+    });
+    if (film) {
+      const p = Math.min(1, Math.max(0, window.scrollY / film.offsetHeight));
+      film.style.setProperty('--parallax-progress', p.toFixed(3));
+      film.style.setProperty('--scrim', p.toFixed(3));
+    }
     ticking = false;
   };
   window.addEventListener('scroll', () => {
