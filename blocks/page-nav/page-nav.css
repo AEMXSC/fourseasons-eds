@@ -6,7 +6,7 @@ main .section.page-nav-container {
   max-width: none;
   margin: 0;
   padding: 0;
-  background: color-mix(in srgb, var(--color-basalt) 94%, transparent);
+  background: var(--color-basalt);
   border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 12%, transparent);
 }
 

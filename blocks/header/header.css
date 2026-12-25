@@ -3,7 +3,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: color-mix(in srgb, var(--color-basalt) 92%, transparent);
+  background: var(--color-basalt);
   border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 12%, transparent);
 }
 
