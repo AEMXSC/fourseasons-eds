@@ -96,6 +96,46 @@ function hug(block, title) {
   return fit;
 }
 
+// The faces the hero text uses. fonts.css loads after LCP; until these arrive the text would set in
+// the fallback and move when they swap in, a layout shift.
+const HERO_FACES = [['Saol Display', '300'], ['Monotype Garamond', '400'], ['Neue Helvetica', '700']];
+const HOLD_MS = 2500;
+
+function heroFacesLoaded() {
+  const faces = [...(document.fonts || [])];
+  return HERO_FACES.every(([family, weight]) => faces.some((ff) => ff.family.replace(/"/g, '') === family
+    && String(ff.weight) === weight && ff.style === 'normal' && ff.status === 'loaded'));
+}
+
+/** Resolves when the hero faces have loaded, or after ms: the text is never held longer than that. */
+function heroType(ms) {
+  return new Promise((resolve) => {
+    if (!document.fonts || heroFacesLoaded()) { resolve(); return; }
+    let timer;
+    const check = () => {
+      if (!heroFacesLoaded()) return;
+      document.fonts.removeEventListener('loadingdone', check);
+      clearTimeout(timer);
+      resolve();
+    };
+    timer = setTimeout(() => { document.fonts.removeEventListener('loadingdone', check); resolve(); }, ms);
+    document.fonts.addEventListener('loadingdone', check);
+  });
+}
+
+// Arrival: the photograph first, then the words, once in their own faces and with the record's
+// label, trail and action in place, so nothing in the hero moves after it is seen. The text is
+// laid out while held (visibility, not display), so its fonts load; the hold is capped.
+function hold(block, filled) {
+  if (!block.querySelector('.film-media picture')) return;
+  block.classList.add('holding');
+  const cap = new Promise((resolve) => { setTimeout(resolve, HOLD_MS); });
+  Promise.race([Promise.all([heroType(HOLD_MS), filled]), cap]).then(() => {
+    block.classList.remove('holding');
+    block.classList.add('arrived');
+  });
+}
+
 // Check rates for any hotel: a GET form, so the reservations URL is built without script.
 async function ratesBar(l) {
   const rows = (await recordIndex()).filter((r) => r.schema === 'property');
@@ -123,17 +163,19 @@ export default async function decorate(block) {
   const top = h('div', { class: 'film-crumbs' });
   block.replaceChildren(media, h('div', { class: 'film-body' }, top, keyline, lede, actions));
   const fit = hug(block, title);
+  let filled;
+  hold(block, new Promise((resolve) => { filled = resolve; }));
 
   const path = pageRecordPath();
-  if (!path) return;
+  if (!path) { filled(); return; }
   const editorial = getMetadata('template') === 'home'; // the home title and lede are authored copy
-  const first = await getRecord(path);
+  const first = await getRecord(path).catch(() => null);
   const firstSrc = imageUrl(first?.data?.image);
   markRecord(block, path);
 
   await watch(() => [path, first?.data?.property].filter(Boolean), async () => {
     const rec = await getRecord(path);
-    if (!rec?.data) return;
+    if (!rec?.data) { filled(); return; }
     const l = await labels();
     const schema = rec.metadata?.schemaName;
     const d = rec.data;
@@ -161,5 +203,7 @@ export default async function decorate(block) {
     ambient(block, media, schema === 'property' ? d.heroVideo : null, l);
 
     showImage(media, d.image, firstSrc, l);
+    filled();
   });
+  filled();
 }

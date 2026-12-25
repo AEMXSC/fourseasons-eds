@@ -131,6 +131,27 @@ main .film .film-body {
   padding: var(--spacing-2xl) 20px calc(var(--spacing-xl) * 2);
 }
 
+/* arrival: the text is held (laid out, unseen) until its faces load, then rises in once */
+main .film.holding .film-body {
+  visibility: hidden;
+}
+
+main .film.arrived .film-body {
+  animation: film-arrive var(--enter-duration) var(--ease-out-cubic) both;
+}
+
+@keyframes film-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 main .film .film-crumbs {
   margin-bottom: var(--spacing-lg);
 }
@@ -161,6 +182,10 @@ main .film .hero-actions:not(:empty) {
   main .film .film-media img,
   main .film .film-video {
     transform: none;
+  }
+
+  main .film.arrived .film-body {
+    animation: none;
   }
 }
 

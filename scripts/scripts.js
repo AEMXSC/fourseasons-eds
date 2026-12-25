@@ -440,10 +440,12 @@ async function loadEager(doc) {
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
 
-  /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-  if (window.matchMedia('(min-width: 900px)').matches || sessionStorage.getItem('fonts-loaded')) {
-    loadFonts();
-  }
+  /*
+   * Design C: fonts.css right after the first section, on every device. The first section has
+   * waited for the LCP image, so the fonts no longer compete with it, and the hero text (held
+   * until its faces load, see film.js) arrives in Saol instead of swapping late on mobile.
+   */
+  loadFonts();
 }
 
 /**
