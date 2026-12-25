@@ -130,5 +130,9 @@ export default {
     // FAQ: the heading fourseasons.com gives its accordions; on a hotel page, its weddings FAQ.
     faq: 'FAQ',
     weddingFaq: 'Wedding FAQ',
+    // Getting here: the hotel's local time (from its time zone) and its airports and stations.
+    localTime: 'Local time',
+    timezone: 'Time zone',
+    transportHubs: 'Airports and stations',
   },
 };

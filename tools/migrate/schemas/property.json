@@ -155,6 +155,40 @@
             }
           }
         },
+        "timezone": {
+          "type": "string",
+          "title": "Time zone (IANA, e.g. Pacific/Honolulu)"
+        },
+        "transportHubs": {
+          "type": "array",
+          "title": "Transport hubs and directions",
+          "items": {
+            "type": "object",
+            "title": "Airport or station",
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "x-translatable": true
+              },
+              "travelTime": {
+                "type": "string",
+                "title": "Travel time",
+                "x-translatable": true
+              },
+              "distance": {
+                "type": "string",
+                "title": "Distance",
+                "x-translatable": true
+              },
+              "directionsUrl": {
+                "type": "string",
+                "title": "Directions URL",
+                "format": "uri"
+              }
+            }
+          }
+        },
         "rooms": {
           "type": "array",
           "title": "Rooms and suites",

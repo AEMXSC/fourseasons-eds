@@ -82,6 +82,21 @@ export const schemas = {
       offers: refs('Offers', 'Offer', 'offer'),
       spa: { type: 'object', title: 'Spa', properties: { summary: longText('Summary'), url: url('URL') } },
       weddingFaq: faq('Wedding FAQ'),
+      timezone: text('Time zone (IANA, e.g. Pacific/Honolulu)'),
+      transportHubs: {
+        type: 'array',
+        title: 'Transport hubs and directions',
+        items: {
+          type: 'object',
+          title: 'Airport or station',
+          properties: {
+            name: text('Name', { 'x-translatable': true }),
+            travelTime: text('Travel time', { 'x-translatable': true }),
+            distance: text('Distance', { 'x-translatable': true }),
+            directionsUrl: url('Directions URL'),
+          },
+        },
+      },
       rooms: refs('Rooms and suites', 'Room', 'room'),
       hotelCode: text('Hotel code (reservations)'),
       bookingUrl: url('Booking URL'),

@@ -93,6 +93,49 @@ main .glance .glance-phone a {
   text-underline-offset: 0.2em;
 }
 
+/* local time: a small label, then the time in the text face */
+main .glance .glance-time {
+  margin: var(--spacing-md) 0 0;
+  font: 400 var(--body) / 1.5 var(--font-text);
+}
+
+main .glance .glance-time .label {
+  margin-right: var(--spacing-sm);
+  color: var(--color-ash);
+}
+
+/* airports and stations: ruled rows, name then travel time and distance */
+main .glance .glance-hubs {
+  list-style: none;
+  margin: var(--spacing-md) 0 0;
+  padding: 0;
+}
+
+main .glance .glance-hubs li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
+  font: 400 var(--body) / 1.4 var(--font-text);
+}
+
+main .glance .glance-hubs a {
+  color: var(--color-bone);
+  text-decoration: none;
+}
+
+main .glance .glance-hubs a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-sunrise);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+main .glance .glance-hub-meta {
+  font: 400 var(--body-sm) / 1.45 var(--font-text);
+  color: var(--color-ash);
+}
+
 main .glance .text-action {
   margin-top: var(--spacing-sm);
 }
