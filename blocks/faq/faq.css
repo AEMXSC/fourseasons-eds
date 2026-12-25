@@ -45,18 +45,27 @@ main .faq .faq-item summary::-webkit-details-marker {
 
 /* the open/closed sign: plain UI type, not an ornament */
 main .faq .faq-item summary::after {
-  content: "+";
+  content: "+" / "";
   flex: none;
   font: 400 24px / 1 var(--font-ui);
   color: var(--color-sunrise);
 }
 
 main .faq .faq-item[open] summary::after {
-  content: "\2013";
+  content: "\2013" / "";
 }
 
-main .faq .faq-item summary:hover {
-  color: var(--color-sunrise);
+/* hover: a hairline under the question only, never under the sign */
+main .faq .faq-q {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.2s var(--ease-out-cubic);
+}
+
+main .faq .faq-item summary:hover .faq-q {
+  text-decoration-color: var(--color-sunrise);
 }
 
 main .faq .faq-item summary:focus-visible {
@@ -95,11 +104,8 @@ main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq
   color: var(--faq-accent);
 }
 
-main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-item summary:hover {
-  color: var(--color-basalt);
-  text-decoration: underline;
+main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-item summary:hover .faq-q {
   text-decoration-color: var(--faq-accent);
-  text-underline-offset: 0.18em;
 }
 
 main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-item summary:focus-visible {
@@ -108,6 +114,12 @@ main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq
 
 main .section.chapter-container:has(.chapter.dawn) + .section.faq-container .faq-answer {
   color: color-mix(in srgb, var(--color-basalt) 80%, var(--color-bone));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .faq .faq-q {
+    transition: none;
+  }
 }
 
 @media (width >= 600px) {

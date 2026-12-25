@@ -30,7 +30,7 @@ export default async function decorate(block) {
     block.replaceChildren(h('section', { class: 'faq-list', id: 'faq', 'aria-labelledby': 'faq-h' },
       h('h2', { class: 'faq-title', id: 'faq-h', 'data-anim': true }, title || l[field] || l.faq),
       h('div', { class: 'faq-items' }, items.map(([q, i]) => h('details', { class: 'faq-item' },
-        markField(h('summary', {}, q.question), `${field}/${i}/question`),
+        h('summary', {}, markField(h('span', { class: 'faq-q' }, q.question), `${field}/${i}/question`)),
         markField(h('p', { class: 'faq-answer' }, q.answer), `${field}/${i}/answer`, { type: 'richtext' }))))));
   });
 }
