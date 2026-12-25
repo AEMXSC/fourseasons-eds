@@ -152,6 +152,8 @@ async function ratesBar(l) {
 export default async function decorate(block) {
   // Structure first, synchronously, reusing the authored picture so the LCP image keeps loading.
   const picture = block.querySelector('picture');
+  // the LCP image: ahead of the brand fonts, which now load right after it
+  picture?.querySelector('img')?.setAttribute('fetchpriority', 'high');
   const authoredH1 = block.querySelector('h1');
   const authoredLede = [...block.querySelectorAll('p')].find((p) => !p.querySelector('picture') && p.textContent.trim());
   const media = h('figure', { class: 'film-media' }, picture);
