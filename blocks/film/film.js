@@ -12,7 +12,9 @@ import {
   pageRecordPath, getRecord, getRecords, watch, markRecord, markField, labels, imageUrl, ratesUrl,
   recordIndex, RESERVATIONS,
 } from '../../scripts/records.js';
-import { h, recordPicture, safeHref } from '../../scripts/ui.js';
+import {
+  h, recordPicture, safeHref, facts,
+} from '../../scripts/ui.js';
 
 const TITLE = {
   property: 'name', restaurant: 'name', offer: 'headline', campaign: 'name', room: 'name',
@@ -200,7 +202,7 @@ export default async function decorate(block) {
     fit();
 
     const property = d.property ? (await getRecord(d.property))?.data : null;
-    label.textContent = schema === 'property' ? [d.city, d.country].filter(Boolean).join(' · ') : property?.name || '';
+    label.textContent = schema === 'property' ? facts([d.city, d.country]) : property?.name || '';
     label.hidden = !label.textContent;
 
     const ledeField = LEDE[schema];

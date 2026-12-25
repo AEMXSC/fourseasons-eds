@@ -36,7 +36,7 @@ main .glance .glance-list {
   list-style: none;
 }
 
-/* counts read as a sentence each: the number in Saol, the noun in Garamond */
+/* counts read as a sentence each, number and noun in the text face: facts, not a stats band */
 main .glance .glance-counts li {
   border-top: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
 }
@@ -57,11 +57,6 @@ main .glance .glance-counts a {
 
 main .glance .glance-counts a:hover {
   color: var(--color-sunrise);
-}
-
-main .glance .glance-num {
-  min-width: 2.2ch;
-  font: 300 32px / 1 var(--font-display);
 }
 
 main .glance .label {

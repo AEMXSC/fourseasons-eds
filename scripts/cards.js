@@ -4,7 +4,9 @@
  * restaurants add direct actions (check rates, menus) that sit above that link. Each card
  * is marked as its record, so SC Studio and Live Preview select and update it.
  */
-import { h, recordPicture, safeHref } from './ui.js';
+import {
+  h, recordPicture, safeHref, facts,
+} from './ui.js';
 import {
   getRecords, pageOf, markRecord, markField, duration, schedule, money, recordIndex,
 } from './records.js';
@@ -16,20 +18,21 @@ const CARD_IMG = [{ media: '(min-width: 600px)', width: '750' }, { width: '750' 
 // a lead card spans two columns on wide screens: a larger rendition there
 const LEAD_IMG = [{ media: '(min-width: 900px)', width: '1500' }, ...CARD_IMG];
 
+// A card's facts, each its own item: spaced apart, no separator glyph.
 async function metaOf(schema, d, l) {
   switch (schema) {
     case 'experience': {
       const city = (await recordIndex()).find((r) => r.path === d.property)?.city;
-      return [city, duration(d.durationMinutes, l), schedule(d.schedule)].filter(Boolean).join(' · ');
+      return [city, duration(d.durationMinutes, l), schedule(d.schedule)];
     }
     case 'restaurant': {
       const hours = d.hours?.[0] && [d.hours[0].label, d.hours[0].value].filter(Boolean).join(' ');
-      return [d.cuisine, hours].filter(Boolean).join(' · ');
+      return [d.cuisine, hours];
     }
-    case 'offer': return d.validity || '';
-    case 'property': return [d.city, d.country].filter(Boolean).join(' · ');
-    case 'room': return [d.sizeSquareMetres ? `${d.sizeSquareMetres} ${l.unitSquareMetres}` : '', d.views].filter(Boolean).join(' · ');
-    default: return '';
+    case 'offer': return [d.validity];
+    case 'property': return [facts([d.city, d.country])];
+    case 'room': return [d.sizeSquareMetres ? `${d.sizeSquareMetres} ${l.unitSquareMetres}` : '', d.views];
+    default: return [];
   }
 }
 
@@ -57,7 +60,7 @@ async function card(path, rec, l, i, lead) {
   const title = markField(h('span', {}, d[field] || ''), field);
   const picture = recordPicture(d.image, { breakpoints: lead ? LEAD_IMG : CARD_IMG });
   if (picture) markField(picture.querySelector('img'), 'image', { type: 'media' });
-  const meta = await metaOf(schema, d, l);
+  const meta = (await metaOf(schema, d, l)).filter(Boolean);
   const price = schema === 'experience' ? money(d.price, l) : '';
   const kind = schema === 'room' ? d.kind : null;
   return markRecord(h('li', {
@@ -66,7 +69,7 @@ async function card(path, rec, l, i, lead) {
     h('figure', { class: 'card-media' }, picture),
     h('div', { class: 'card-body' },
       h('h3', { class: 'card-title' }, href ? h('a', { href }, title) : title),
-      meta ? h('p', { class: 'card-meta' }, meta) : null,
+      meta.length ? h('p', { class: 'card-meta' }, ...meta.map((m) => h('span', {}, m))) : null,
       price ? markField(h('p', { class: 'card-price' }, price), 'price', { edit: false }) : null,
       actionsOf(schema, d, l))), path);
 }

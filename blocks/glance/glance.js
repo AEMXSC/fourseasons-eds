@@ -25,7 +25,7 @@ function counts(d, l) {
   const items = COUNTS.filter((f) => d[f]?.length).map((f) => {
     const n = d[f].length;
     const noun = (n === 1 && l[`${KEY[f]}One`]) || l[KEY[f]] || '';
-    return h('li', {}, h('a', { href: `#${f}` }, h('span', { class: 'glance-num' }, String(n)), ` ${noun}`));
+    return h('li', {}, h('a', { href: `#${f}` }, `${n} ${noun}`));
   });
   return items.length ? h('ul', { class: 'glance-counts' }, items) : null;
 }
@@ -64,10 +64,10 @@ function hubs(d, l) {
   if (!list.length) return null;
   return markField(h('ul', { class: 'glance-hubs' }, list.map((x) => {
     const href = safeHref(x.directionsUrl);
-    const meta = [x.travelTime, x.distance].filter(Boolean).join(' · ');
+    const meta = [x.travelTime, x.distance].filter(Boolean).map((v) => h('span', { class: 'glance-hub-meta' }, v));
     return h('li', {},
-      href ? h('a', { href, target: '_blank', rel: 'noopener' }, x.name) : x.name,
-      meta ? h('span', { class: 'glance-hub-meta' }, meta) : null);
+      href ? h('a', { href, target: '_blank', rel: 'noopener' }, x.name) : h('span', {}, x.name),
+      ...meta);
   })), 'transportHubs', { label: l.transportHubs, edit: false });
 }
 

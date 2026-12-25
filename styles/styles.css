@@ -381,14 +381,6 @@ a.button.primary:hover {
   object-fit: cover;
 }
 
-.card-media img {
-  transition: transform 900ms var(--ease-out-cubic);
-}
-
-.card:hover .card-media img {
-  transform: scale(1.04);
-}
-
 .card-body {
   display: grid;
   gap: 6px;
@@ -425,6 +417,9 @@ a.button.primary:hover {
 }
 
 .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25em;
   margin: 0;
   font: 400 var(--body-sm) / 1.45 var(--font-text);
   color: var(--color-ash);
@@ -453,16 +448,6 @@ a.button.primary:hover {
 
 .card-actions .text-action:hover {
   color: var(--color-bone);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-media img {
-    transition: none;
-  }
-
-  .card:hover .card-media img {
-    transform: none;
-  }
 }
 
 /* arrival motion: the runtime pre-sets only elements below the first viewport */

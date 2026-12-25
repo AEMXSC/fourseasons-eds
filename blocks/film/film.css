@@ -59,7 +59,6 @@ main .film .film-toggle {
   height: 44px;
   padding: 0;
   border: 1px solid rgb(237 231 221 / 50%);
-  border-radius: 50%;
   background: transparent;
   color: var(--color-bone);
   cursor: pointer;

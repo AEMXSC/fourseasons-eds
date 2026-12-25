@@ -62,10 +62,6 @@ main .chapter .split-media img {
   object-fit: cover;
 }
 
-main .chapter .split-media img {
-  transition: transform 900ms var(--ease-out-cubic);
-}
-
 main .chapter .split-body .label {
   margin: 0 0 var(--spacing-md);
 }
@@ -84,10 +80,6 @@ main .chapter .chapter-link::after {
 
 main .chapter .chapter-split:hover .chapter-link {
   color: var(--color-sunrise);
-}
-
-main .chapter .chapter-split:hover .split-media img {
-  transform: scale(1.03);
 }
 
 main .chapter .chapter-split:has(.chapter-link:focus-visible) {
@@ -180,16 +172,6 @@ main .chapter .card[hidden] {
 main .chapter .chapter-filter:focus-visible {
   outline: 1px solid var(--color-sunrise);
   outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  main .chapter .split-media img {
-    transition: none;
-  }
-
-  main .chapter .chapter-split:hover .split-media img {
-    transform: none;
-  }
 }
 
 @media (width >= 600px) {

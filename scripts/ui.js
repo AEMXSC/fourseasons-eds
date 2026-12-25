@@ -53,4 +53,7 @@ export function readRows(block) {
   }).filter(([k]) => k));
 }
 
+// Short facts on one line, as a person would write them: comma-separated, no glyph separators.
+export const facts = (parts) => parts.filter(Boolean).join(', ');
+
 export const text = (cell) => cell?.textContent.trim() || '';

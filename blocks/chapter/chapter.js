@@ -18,7 +18,7 @@ import {
   pageRecordPath, getRecord, getRecords, watch, markRecord, markField, labels, normalizePath, pageOf,
 } from '../../scripts/records.js';
 import {
-  h, recordPicture, readRows, text, safeHref,
+  h, recordPicture, readRows, text, safeHref, facts,
 } from '../../scripts/ui.js';
 import cardList from '../../scripts/cards.js';
 
@@ -31,7 +31,7 @@ async function split(p, rec) {
   const name = markField(h('span', {}, d.name || ''), 'name');
   const picture = recordPicture(d.image, { breakpoints: SPLIT_IMG });
   if (picture) markField(picture.querySelector('img'), 'image', { type: 'media' });
-  const place = [d.city, d.country].filter(Boolean).join(' · ');
+  const place = facts([d.city, d.country]);
   return markRecord(h('section', { class: 'chapter-split', id, 'aria-labelledby': `${id}-h`, 'data-anim': true },
     h('figure', { class: 'split-media' }, picture),
     h('div', { class: 'split-body' },

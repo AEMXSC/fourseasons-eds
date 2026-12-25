@@ -190,7 +190,7 @@ export function schedule(value) {
     return words.every((w) => WEEKDAYS.includes(w)) ? dayRanges(words) : part;
   }).filter(Boolean);
   const varies = out.some((p) => /availability varies/i.test(p));
-  return out.filter((p) => !(varies && /^varies$/i.test(p))).join(' · ');
+  return out.filter((p) => !(varies && /^varies$/i.test(p))).join(', ');
 }
 
 /* ---------- editors ---------- */
