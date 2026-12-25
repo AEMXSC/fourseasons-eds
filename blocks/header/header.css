@@ -111,8 +111,11 @@ header .header .nav-menu a {
   text-decoration: none;
 }
 
+/* phones: a compact action, so the logo leads the bar */
 header .header .header-actions .btn {
-  padding-inline: 16px;
+  min-height: 36px;
+  padding-inline: 12px;
+  letter-spacing: 2px;
 }
 
 header .header .nav-toggle {
@@ -179,7 +182,9 @@ header .header .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
   }
 
   header .header .header-actions .btn {
+    min-height: 48px;
     padding-inline: 22px;
+    letter-spacing: 3px;
   }
 }
 
