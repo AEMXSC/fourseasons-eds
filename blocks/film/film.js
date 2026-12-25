@@ -92,14 +92,18 @@ function hug(block, title) {
     const w = Math.round(entry.contentRect.width);
     if (w !== width) { width = w; fit(); }
   }).observe(block);
-  document.fonts?.addEventListener('loadingdone', fit); // fonts load after LCP: refit once Saol arrives
+  // fonts load after LCP: refit once Saol (the title's face) arrives, not for faces it does not use
+  document.fonts?.addEventListener('loadingdone', (e) => {
+    if (e.fontfaces?.some((ff) => ff.family.replace(/"/g, '') === 'Saol Display')) fit();
+  });
   return fit;
 }
 
 // The faces the hero text uses. fonts.css loads after LCP; until these arrive the text would set in
 // the fallback and move when they swap in, a layout shift.
 const HERO_FACES = [['Saol Display', '300'], ['Monotype Garamond', '400'], ['Neue Helvetica', '700']];
-const HOLD_MS = 2500;
+const HOLD_AFTER_IMAGE_MS = 1500; // fonts.css loads once the hero image paints (scripts.js)
+const HOLD_MAX_MS = 4000;
 
 function heroFacesLoaded() {
   const faces = [...(document.fonts || [])];
@@ -125,12 +129,19 @@ function heroType(ms) {
 
 // Arrival: the photograph first, then the words, once in their own faces and with the record's
 // label, trail and action in place, so nothing in the hero moves after it is seen. The text is
-// laid out while held (visibility, not display), so its fonts load; the hold is capped.
+// laid out while held (visibility, not display), so its fonts load; the hold is capped at 1.5 s
+// after the image loads (4 s at most).
 function hold(block, filled) {
-  if (!block.querySelector('.film-media picture')) return;
+  const img = block.querySelector('.film-media picture img');
+  if (!img) return;
   block.classList.add('holding');
-  const cap = new Promise((resolve) => { setTimeout(resolve, HOLD_MS); });
-  Promise.race([Promise.all([heroType(HOLD_MS), filled]), cap]).then(() => {
+  const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+  const imageDone = img.complete ? Promise.resolve() : new Promise((resolve) => {
+    img.addEventListener('load', resolve, { once: true });
+    img.addEventListener('error', resolve, { once: true });
+  });
+  const cap = Promise.race([imageDone.then(() => wait(HOLD_AFTER_IMAGE_MS)), wait(HOLD_MAX_MS)]);
+  Promise.race([Promise.all([heroType(HOLD_MAX_MS), filled]), cap]).then(() => {
     block.classList.remove('holding');
     block.classList.add('arrived');
   });

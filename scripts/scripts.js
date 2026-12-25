@@ -129,6 +129,21 @@ export function getBlockId(name) {
   return `${name}_${forBlock}`;
 }
 
+/** Runs fn once the page's largest paint is an image (or after 1 s, whichever comes first). */
+function afterLcpImage(fn) {
+  let done = false;
+  const go = () => { if (!done) { done = true; fn(); } };
+  setTimeout(go, 1000);
+  try {
+    const po = new PerformanceObserver((list) => {
+      if (list.getEntries().some((e) => e.element?.tagName === 'IMG')) { po.disconnect(); go(); }
+    });
+    po.observe({ type: 'largest-contentful-paint', buffered: true });
+  } catch {
+    go();
+  }
+}
+
 /**
  * load fonts.css and set a session storage flag
  */
@@ -441,11 +456,11 @@ async function loadEager(doc) {
   }
 
   /*
-   * Design C: fonts.css right after the first section, on every device. The first section has
-   * waited for the LCP image, so the fonts no longer compete with it, and the hero text (held
-   * until its faces load, see film.js) arrives in Saol instead of swapping late on mobile.
+   * Design C: fonts.css once the LCP image has painted, on every device (not after every section,
+   * the boilerplate's mobile default), so the fonts never compete with it and the hero text (held
+   * until its faces load, see film.js) arrives in Saol instead of swapping late.
    */
-  loadFonts();
+  afterLcpImage(loadFonts);
 }
 
 /**
