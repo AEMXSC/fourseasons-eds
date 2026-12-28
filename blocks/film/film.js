@@ -5,21 +5,22 @@
  * reads the page record for the label, lede and action, and re-renders on an editor's draft.
  * A property with a hero film plays it over the photograph on wide screens, after the page has
  * loaded (the photograph stays the LCP), never with reduced motion or Save-Data. The home film
- * carries a Check rates bar: choose a hotel, open its reservations page.
+ * carries a Check rates bar: choose a hotel, open its reservations page. An audience (the record
+ * a cohort sees on /new) shows its headline, intro, image and its own action, without a trail.
  */
 import { getMetadata } from '../../scripts/aem.js';
 import {
   pageRecordPath, getRecord, getRecords, watch, markRecord, markField, labels, imageUrl, ratesUrl,
-  recordIndex, RESERVATIONS,
+  recordIndex, pageOf, RESERVATIONS,
 } from '../../scripts/records.js';
 import {
   h, recordPicture, safeHref, facts,
 } from '../../scripts/ui.js';
 
 const TITLE = {
-  property: 'name', restaurant: 'name', offer: 'headline', campaign: 'name', room: 'name',
+  property: 'name', restaurant: 'name', offer: 'headline', campaign: 'name', room: 'name', audience: 'headline',
 };
-const LEDE = { property: 'summary', campaign: 'messaging' };
+const LEDE = { property: 'summary', campaign: 'messaging', audience: 'intro' };
 
 function crumbs(items) {
   return h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('ol', {}, items.map(([t, u]) => (u
@@ -149,6 +150,13 @@ function hold(block, filled) {
   });
 }
 
+// An audience's own action: its label, to the page of the record it names.
+async function audienceAction(d) {
+  const href = safeHref(d.ctaLink ? await pageOf(d.ctaLink) : null);
+  if (!href || !d.ctaLabel) return '';
+  return markField(h('a', { class: 'btn btn-primary', href }, d.ctaLabel), 'ctaLabel');
+}
+
 // Check rates for any hotel: a GET form, so the reservations URL is built without script.
 async function ratesBar(l) {
   const rows = (await recordIndex()).filter((r) => r.schema === 'property');
@@ -212,10 +220,12 @@ export default async function decorate(block) {
     }
     lede.hidden = !lede.textContent;
 
-    top.replaceChildren(editorial ? '' : trail(l, d, tf, schema, property));
+    const audience = schema === 'audience';
+    top.replaceChildren(editorial || audience ? '' : trail(l, d, tf, schema, property));
 
     const book = safeHref(schema === 'property' ? ratesUrl(d) : null);
     if (editorial) actions.replaceChildren(await ratesBar(l));
+    else if (audience) actions.replaceChildren(await audienceAction(d));
     else actions.replaceChildren(book ? h('a', { class: 'btn btn-primary', href: book }, l.checkRates) : '');
     ambient(block, media, schema === 'property' ? d.heroVideo : null, l);
 

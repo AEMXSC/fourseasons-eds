@@ -12,7 +12,7 @@
  */
 import { getMetadata } from './aem.js';
 
-const RECORD_PATH = /^\/(?:fr\/)?(?:properties|experiences|restaurants|offers|rooms|campaigns)\/[a-z0-9-]+$/;
+const RECORD_PATH = /^\/(?:fr\/)?(?:properties|experiences|restaurants|offers|rooms|campaigns|audiences)\/[a-z0-9-]+$/;
 const cache = new Map();
 const drafts = new Map();
 const listeners = new Set();

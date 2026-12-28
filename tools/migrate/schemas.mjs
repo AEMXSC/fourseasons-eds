@@ -1,4 +1,4 @@
-// The six Four Seasons models, in the Structured Content standard (document schemas), with the
+// The seven Four Seasons models (six migrated, plus Audience: what a homepage cohort sees on /new), in the Structured Content standard (document schemas), with the
 // shared metadata fields every model adds through "x-metadata" (sc-studio core/model/metadata-schema.js).
 // Writes tools/migrate/schemas/<name>.json and validates each with @adobe/da-sc-sdk.
 // Usage: node tools/migrate/schemas.mjs
@@ -194,6 +194,27 @@ export const schemas = {
       image: image(),
     },
   }),
+  // One homepage cohort's view of /new (scripts/cohort-rules.js picks the record per visitor):
+  // the hero (headline, intro, image, one action) and the cards under it.
+  audience: doc('Audience', {
+    required: ['name', 'headline'],
+    properties: {
+      name: text('Audience name'),
+      who: text('Who it is for', { 'x-semantic-type': 'long-text' }),
+      headline: text('Headline', { 'x-translatable': true }),
+      intro: longText('Introduction'),
+      image: image(),
+      ctaLabel: text('Action label', { 'x-translatable': true }),
+      ctaLink: text('Action opens', { 'x-reference': { schemas: ['property', 'experience', 'offer', 'campaign', 'restaurant'] } }),
+      listTitle: text('Cards title', { 'x-translatable': true }),
+      listIntro: longText('Cards introduction'),
+      items: {
+        type: 'array',
+        title: 'Cards',
+        items: { type: 'string', title: 'Record', 'x-reference': { schemas: ['property', 'experience', 'offer', 'restaurant'] } },
+      },
+    },
+  }, { governance: false }),
 };
 
 if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('schemas.mjs')) {

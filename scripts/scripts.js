@@ -15,6 +15,7 @@ import {
   toClassName,
   loadScript,
   buildBlock,
+  sampleRUM,
 } from './aem.js';
 import { applySectionBackgroundDecorations, decorateNestedSections } from './feature-flags/sections.js';
 import loadThemeSpreadSheetConfig from './feature-flags/theme-sheet.js';
@@ -449,6 +450,11 @@ async function loadEager(doc) {
     doc.body.dataset.breadcrumbs = true;
   }
   const main = doc.querySelector('main');
+  // Audiences (/new, `Cohorts: on`): the visitor's audience record becomes the page record first
+  if (getMetadata('cohorts') === 'on') {
+    const { chooseAudience } = await import('./audience.js');
+    chooseAudience(getMetadata, sampleRUM);
+  }
   if (main) {
     decorateMain(main);
     document.body.classList.add('appear');
@@ -514,6 +520,12 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  // on-device visit memory for the homepage cohorts (a returning guest on /new)
+  import('./audience.js').then((m) => m.rememberThisVisit());
+  if (window.cohorts && new URLSearchParams(window.location.search).has('demo')) {
+    loadCSS(`${window.hlx.codeBasePath}/styles/cohort-panel.css`);
+    import('./cohort-panel.js').then((m) => m.default());
+  }
 }
 
 /* DA specific sidekick */

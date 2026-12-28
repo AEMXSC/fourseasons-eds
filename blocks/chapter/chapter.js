@@ -13,6 +13,8 @@
  * A list renders as a heading, the intro and photo cards. With source "properties", each property
  * is a split chapter (photo beside its name, place and summary), alternating sides, linked to its
  * page. The last chapter on a page is "dawn": the night page ends on a Bone ground.
+ * Without an authored title or intro, a list read from a record takes the record's own listTitle and
+ * listIntro (an audience on /new: source items, no title).
  */
 import {
   pageRecordPath, getRecord, getRecords, watch, markRecord, markField, labels, normalizePath, pageOf,
@@ -82,10 +84,16 @@ export default async function decorate(block) {
   let paths = authored;
   await watch(() => [recordPath, ...paths], async () => {
     const l = await labels();
+    let own = {};
     if (!authored.length && source && recordPath) {
       const rec = await getRecord(recordPath);
       paths = (rec?.data?.[source] || []).map(normalizePath).filter(Boolean);
+      own = rec?.data || {};
     }
+    const heading = title || own.listTitle || l[source] || source;
+    const lede = intro || own.listIntro || '';
+    // the record's own words are marked as its fields, so editors select and type over them
+    const fromRecord = (el, field, mine) => (mine ? markField(el, field) : el);
     let recs = await getRecords(paths);
     if (category) {
       const keep = recs.map((r) => r?.data?.category === category);
@@ -105,12 +113,14 @@ export default async function decorate(block) {
     }
     const id = (title || source || 'chapter').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const list = await cardList(paths, l, { lead: source === 'experiences' });
+    const head = h('div', { class: 'chapter-head', 'data-anim': true },
+      fromRecord(h('h2', { class: 'chapter-title', id: `${id}-h` }, heading), 'listTitle', !title && own.listTitle),
+      lede ? fromRecord(h('p', { class: 'chapter-text' }, lede), 'listIntro', !intro && own.listIntro) : null);
+    if (own.listTitle && !title) markRecord(head, recordPath);
     block.replaceChildren(h('section', {
       class: 'chapter-list', id, 'aria-labelledby': `${id}-h`, 'data-source': source || null,
     },
-    h('div', { class: 'chapter-head', 'data-anim': true },
-      h('h2', { class: 'chapter-title', id: `${id}-h` }, title || l[source] || source),
-      intro ? h('p', { class: 'chapter-text' }, intro) : null),
+    head,
     source === 'rooms' && !limit ? kindFilter(list, recs, l) : null,
     list,
     moreHref ? h('p', { class: 'chapter-more' }, h('a', { class: 'text-action', href: moreHref }, more.textContent.trim())) : null));

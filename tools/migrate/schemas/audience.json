@@ -1,0 +1,147 @@
+{
+  "title": "Audience",
+  "type": "object",
+  "required": [
+    "metadata",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "title": "Metadata",
+      "$ref": "https://headless.adobe.net/schemas/shared/metadata/versions/1.0.0"
+    },
+    "data": {
+      "title": "Data",
+      "type": "object",
+      "required": [
+        "name",
+        "headline"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Audience name"
+        },
+        "who": {
+          "type": "string",
+          "title": "Who it is for",
+          "x-semantic-type": "long-text"
+        },
+        "headline": {
+          "type": "string",
+          "title": "Headline",
+          "x-translatable": true
+        },
+        "intro": {
+          "type": "string",
+          "title": "Introduction",
+          "x-semantic-type": "long-text",
+          "x-translatable": true
+        },
+        "image": {
+          "$ref": "https://headless.adobe.net/schemas/shared/image/versions/1.1.0",
+          "title": "Image"
+        },
+        "ctaLabel": {
+          "type": "string",
+          "title": "Action label",
+          "x-translatable": true
+        },
+        "ctaLink": {
+          "type": "string",
+          "title": "Action opens",
+          "x-reference": {
+            "schemas": [
+              "property",
+              "experience",
+              "offer",
+              "campaign",
+              "restaurant"
+            ]
+          }
+        },
+        "listTitle": {
+          "type": "string",
+          "title": "Cards title",
+          "x-translatable": true
+        },
+        "listIntro": {
+          "type": "string",
+          "title": "Cards introduction",
+          "x-semantic-type": "long-text",
+          "x-translatable": true
+        },
+        "items": {
+          "type": "array",
+          "title": "Cards",
+          "items": {
+            "type": "string",
+            "title": "Record",
+            "x-reference": {
+              "schemas": [
+                "property",
+                "experience",
+                "offer",
+                "restaurant"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "recordMetadata": {
+      "type": "object",
+      "title": "Metadata",
+      "properties": {
+        "locale": {
+          "type": "string",
+          "title": "Locale",
+          "enum": [
+            "en",
+            "fr"
+          ]
+        },
+        "seoTitle": {
+          "type": "string",
+          "title": "SEO title",
+          "x-translatable": true
+        },
+        "seoDescription": {
+          "type": "string",
+          "title": "SEO description",
+          "x-translatable": true
+        },
+        "tags": {
+          "type": "array",
+          "title": "Tags",
+          "items": {
+            "type": "string",
+            "title": "Tag"
+          }
+        },
+        "sourceUrl": {
+          "type": "string",
+          "title": "Source page",
+          "format": "uri",
+          "x-internal": true
+        },
+        "imageSourceUrl": {
+          "type": "string",
+          "title": "Image source",
+          "format": "uri",
+          "x-internal": true
+        },
+        "migratedAt": {
+          "type": "string",
+          "title": "Migrated at",
+          "format": "date-time",
+          "x-internal": true
+        }
+      }
+    }
+  },
+  "x-metadata": "recordMetadata"
+}

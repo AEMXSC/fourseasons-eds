@@ -1,0 +1,230 @@
+/* Presenter dock for /new?demo (scripts/cohort-panel.js). Design C: square, Lava rock on Basalt,
+   the Sunrise keyline as its only ornament. Demo chrome only: never loaded without ?demo. */
+.cohort-panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  font-family: var(--font-text);
+  color: var(--color-bone);
+}
+
+.cohort-panel > * {
+  pointer-events: auto;
+}
+
+.cohort-dock {
+  margin: 0 var(--spacing-md) var(--spacing-md);
+  background: var(--color-lava-rock);
+  border-top: 1px solid var(--color-sunrise);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+}
+
+.cohort-visitor {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-md);
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--body-sm);
+  cursor: pointer;
+}
+
+.cohort-visitor:focus-visible,
+.cohort-panel button:focus-visible,
+.cohort-panel a:focus-visible,
+.cohort-panel summary:focus-visible {
+  outline: 1px solid var(--color-sunrise);
+  outline-offset: 2px;
+}
+
+.cohort-k {
+  margin: 0;
+  font: 700 11px / 1.4 var(--font-ui);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+.cohort-visitor-name {
+  font-size: var(--body);
+}
+
+.cohort-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(78vh, 720px);
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  background: var(--color-lava-rock);
+  border-top: 1px solid var(--color-sunrise);
+  box-shadow: 0 -12px 40px rgb(0 0 0 / 50%);
+}
+
+.cohort-sheet[hidden] {
+  display: none;
+}
+
+.cohort-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.cohort-sheet h2 {
+  margin: 0;
+  font: 300 var(--heading-md) / 1.1 var(--font-display);
+}
+
+.cohort-sheet h3 {
+  margin: 0 0 var(--spacing-sm);
+  font: 700 11px / 1.4 var(--font-ui);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+/* close: two hairlines crossed, square hit area */
+.cohort-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background:
+    linear-gradient(var(--color-bone), var(--color-bone)) center / 18px 1px no-repeat,
+    linear-gradient(var(--color-bone), var(--color-bone)) center / 1px 18px no-repeat;
+  transform: rotate(45deg);
+  cursor: pointer;
+}
+
+.cohort-cols {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.cohort-pick ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(237 231 221 / 14%);
+}
+
+.cohort-pick button {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgb(237 231 221 / 14%);
+  background: none;
+  color: var(--color-bone);
+  font: inherit;
+  font-size: var(--body-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cohort-pick button:hover {
+  color: var(--color-sunrise);
+}
+
+.cohort-pick button[aria-current="true"] {
+  color: var(--color-sunrise);
+}
+
+.cohort-side > * + * {
+  margin-top: var(--spacing-md);
+}
+
+.cohort-record {
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid rgb(237 231 221 / 14%);
+}
+
+.cohort-record p {
+  margin: 0;
+}
+
+.cohort-record .cohort-name {
+  margin-top: var(--spacing-xs);
+  font: 300 var(--heading-md) / 1.15 var(--font-display);
+}
+
+.cohort-record .cohort-who {
+  margin-top: var(--spacing-sm);
+  font-size: var(--body-sm);
+  line-height: var(--line-height-body);
+}
+
+.cohort-path {
+  margin-top: var(--spacing-sm);
+  color: var(--color-ash);
+  font-size: 14px;
+}
+
+.cohort-panel .text-action {
+  color: var(--color-sunrise);
+  text-decoration: none;
+}
+
+.cohort-panel .text-action:hover {
+  color: var(--color-bone);
+}
+
+.cohort-more summary {
+  padding: 8px 0;
+  font: 700 11px / 1.4 var(--font-ui);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-ash);
+  cursor: pointer;
+}
+
+.cohort-signals {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px var(--spacing-md);
+  margin: var(--spacing-sm) 0;
+  font-size: 15px;
+}
+
+.cohort-signals dt {
+  color: var(--color-ash);
+}
+
+.cohort-signals dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cohort-muted {
+  margin: 0;
+  color: var(--color-ash);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* room under the page for the dock */
+body.cohort-demo main {
+  padding-bottom: 96px;
+}
+
+@media (width >= 900px) {
+  .cohort-sheet {
+    width: min(920px, calc(100% - 32px));
+    padding: var(--spacing-xl);
+  }
+
+  .cohort-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+  }
+}
