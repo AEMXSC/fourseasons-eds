@@ -4,7 +4,8 @@
 // Run `node sc-studio/scripts/setup-site.mjs …` first for the editor.path and channels rows.
 //   node tools/migrate/live-preview-config.mjs            # dry run: prints what it would add
 //   node tools/migrate/live-preview-config.mjs --apply    # backs up the config, writes, re-checks
-// Only adds rows that aren't there; every other sheet is checked unchanged after the write.
+// Only adds rows that aren't there, and adds models to the extension row's schemas list; every
+// other sheet is checked unchanged after the write.
 import fs from 'node:fs';
 import os from 'node:os';
 import { ORG, SITE } from './lib/aem.mjs';
@@ -12,14 +13,16 @@ import { ORG, SITE } from './lib/aem.mjs';
 const CONFIG = `https://api.aem.live/${ORG}/sites/${SITE}/config/editor/da.json`;
 const PAGES = `https://main--${SITE}--${ORG}.aem.page`;
 const EXTENSION = 'https://scpreview--aem-apps--adobe-rnd.aem.page/tools/plugins/sc-live/sc-live.html?nx=sclive';
-const MODELS = ['experience', 'property', 'restaurant', 'offer', 'campaign'];
+const MODELS = ['experience', 'property', 'restaurant', 'offer', 'campaign', 'audience'];
+// what a model's page is called in the editor's preview picker
+const LABEL = { audience: 'Website (EDS) · /new homepage' };
 
 const ADD = {
   'sc-library': [{
     title: 'Live preview', path: EXTENSION, experience: 'split-view', schemas: MODELS.join(', '),
   }],
   'sc-live': MODELS.map((schema) => ({
-    schema, label: `Website (EDS) · ${schema} page`, url: `${PAGES}/preview/${schema}?record={path}`, device: 'desktop',
+    schema, label: LABEL[schema] || `Website (EDS) · ${schema} page`, url: `${PAGES}/preview/${schema}?record={path}`, device: 'desktop',
   })),
 };
 
@@ -40,6 +43,17 @@ const key = (row) => JSON.stringify(Object.entries(row).sort());
 const before = await read();
 const next = structuredClone(before);
 const changes = [];
+// models missing from an extension row that is already there (same title and path) are added to it
+const list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
+for (const row of ADD['sc-library']) {
+  const live = (next['sc-library'] || []).find((r) => r.title === row.title && r.path === row.path);
+  const missing = live ? list(row.schemas).filter((m) => !list(live.schemas).includes(m)) : [];
+  if (missing.length) {
+    changes.push(`sc-library: schemas "${live.schemas}" + ${missing.join(', ')}`);
+    live.schemas = [...list(live.schemas), ...missing].join(', ');
+  }
+  if (live) row.schemas = live.schemas;
+}
 for (const [sheet, rows] of Object.entries(ADD)) {
   const have = new Set((next[sheet] || []).map(key));
   for (const row of rows) {
